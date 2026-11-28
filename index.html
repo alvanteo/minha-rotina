@@ -170,6 +170,8 @@ nav button.active .ico{background:var(--lilac);color:var(--lilac-ink)}
 .crow .p{font-weight:700;font-variant-numeric:tabular-nums}
 nav{grid-template-columns:repeat(5,1fr)}
 nav button .ico{width:40px}
+#pl-form .inline{flex-wrap:wrap}
+#pl-form #pl-date{flex-basis:100%}
 .cols .col>:first-child{margin-top:18px}
 .cols .col>.hero:first-child{margin-top:18px}
 
@@ -287,11 +289,18 @@ nav button .ico{width:40px}
 
   <div class="cols"><div class="col">
   <div class="card" style="margin-top:14px">
-    <select class="field" id="st-aula" aria-label="Aula que você está estudando"></select>
-    <div class="timer" id="st-timer">00:00</div>
-    <div class="controls">
-      <button class="btn" id="st-btn" onclick="toggleTimer()">Começar</button>
-      <button class="btn soft" onclick="stopTimer()">Finalizar</button>
+    <div id="st-empty" class="hidden">
+      <b>Comece cadastrando uma aula</b>
+      <p class="note" style="margin:4px 0 14px">Depois é só escolher a aula aqui e tocar em Começar para cronometrar seu estudo.</p>
+      <button class="btn" style="width:100%" onclick="goAula()">Cadastrar aula</button>
+    </div>
+    <div id="st-main">
+      <select class="field" id="st-aula" aria-label="Aula que você está estudando"></select>
+      <div class="timer" id="st-timer">00:00</div>
+      <div class="controls">
+        <button class="btn" id="st-btn" onclick="toggleTimer()">Começar</button>
+        <button class="btn soft" onclick="stopTimer()">Finalizar</button>
+      </div>
     </div>
   </div>
 
@@ -303,22 +312,28 @@ nav button .ico{width:40px}
   </div>
 
   <h2>Planejamento da semana</h2>
-  <form class="form" onsubmit="addPlan(event)">
+  <div class="card hidden" id="pl-empty">
+    <p class="note" style="margin:0 0 12px">Para planejar a semana, cadastre antes as aulas que você vai estudar.</p>
+    <button class="btn soft" style="width:100%" onclick="goAula()">Cadastrar aula</button>
+  </div>
+  <form class="form" id="pl-form" onsubmit="addPlan(event)">
     <select class="field" id="pl-aula" aria-label="Aula"></select>
     <div class="inline">
       <input class="field" type="date" id="pl-date" required aria-label="Dia">
       <input class="field" type="time" id="pl-time" aria-label="Horário">
-      <input class="field" type="number" id="pl-min" min="5" step="5" value="30" aria-label="Minutos">
+      <input class="field" type="number" id="pl-min" min="5" step="5" value="30" aria-label="Minutos de estudo" title="Minutos de estudo">
     </div>
     <button class="btn" type="submit">Planejar estudo</button>
   </form>
   <div class="group" id="pl-list" style="margin-top:12px"></div>
 
   </div><div class="col">
-  <h2>Minhas aulas</h2>
+  <h2 id="au-box" style="scroll-margin-top:20px">Minhas aulas</h2>
   <form class="form" onsubmit="addAula(event)">
-    <select class="field" id="au-sub" aria-label="Matéria"></select>
-    <div class="inline"><input class="field" id="au-title" placeholder="Ex.: Aula 3, capítulo de equações" required><button class="btn" type="submit">Adicionar</button></div>
+    <input class="field" id="au-sub" list="sub-dl" placeholder="Matéria (ex.: Matemática)" aria-label="Matéria" autocomplete="off" enterkeyhint="next">
+    <datalist id="sub-dl"></datalist>
+    <input class="field" id="au-title" placeholder="Aula (ex.: Aula 3, equações)" aria-label="Nome da aula" autocomplete="off">
+    <button class="btn" type="submit">Adicionar aula</button>
   </form>
   <div class="group" id="au-list" style="margin-top:12px"></div>
 
@@ -609,23 +624,33 @@ function renderStudy(){
 }
 const STATUS={todo:'A fazer',doing:'Estudando',done:'Feita'};
 function fillSelects(){
-  const keepTimer=$('st-aula').value, keepPlan=$('pl-aula').value, keepSub=$('au-sub').value;
+  const keepTimer=$('st-aula').value, keepPlan=$('pl-aula').value;
   const aulasOpts=S.aulas.map(a=>'<option value="'+a.id+'">'+esc(a.subject)+' · '+esc(a.title)+'</option>').join('');
-  $('st-aula').innerHTML=aulasOpts||'<option value="">Cadastre uma aula</option>';
-  $('pl-aula').innerHTML=aulasOpts||'<option value="">Cadastre uma aula</option>';
-  $('au-sub').innerHTML=S.subjects.map(s=>'<option>'+esc(s)+'</option>').join('')||'<option value="">Cadastre uma matéria</option>';
+  $('st-aula').innerHTML=aulasOpts;
+  $('pl-aula').innerHTML=aulasOpts;
+  $('sub-dl').innerHTML=S.subjects.map(s=>'<option value="'+esc(s)+'"></option>').join('');
+  const none=!S.aulas.length;
+  $('st-empty').classList.toggle('hidden',!none);$('st-main').classList.toggle('hidden',none);
+  $('pl-empty').classList.toggle('hidden',!none);$('pl-form').classList.toggle('hidden',none);
   if(S.aulas.some(a=>a.id===keepTimer))$('st-aula').value=keepTimer;
   if(S.aulas.some(a=>a.id===keepPlan))$('pl-aula').value=keepPlan;
-  if(S.subjects.includes(keepSub))$('au-sub').value=keepSub;
   if(!$('pl-date').value)$('pl-date').value=today();
 }
 function addAula(e){
   e.preventDefault();
-  const title=$('au-title').value.trim(),sub=$('au-sub').value;
-  if(!title||!sub)return;
+  let sub=$('au-sub').value.trim().slice(0,60);const title=$('au-title').value.trim().slice(0,120);
+  if(!sub){toast('Aulas','Escreva a matéria, por exemplo Matemática.');$('au-sub').focus();return;}
+  if(!title){toast('Aulas','Escreva o nome da aula, por exemplo Aula 1.');$('au-title').focus();return;}
+  const same=S.subjects.find(s=>s.toLowerCase()===sub.toLowerCase());
+  if(same)sub=same;else S.subjects.push(sub);
   S.aulas.push({id:uid(),subject:sub,title:title,status:'todo',minutes:0});
   $('au-title').value='';
   save();render();
+  toast('Aula cadastrada',sub+' · '+title+'. Agora ela aparece no cronômetro e no planejamento.');
+}
+function goAula(){
+  $('au-sub').focus({preventScroll:true});
+  $('au-box').scrollIntoView({behavior:'smooth',block:'start'});
 }
 function cycleAula(id){
   const a=S.aulas.find(z=>z.id===id);if(!a)return;
