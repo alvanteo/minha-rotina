@@ -4,26 +4,35 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="apple-mobile-web-app-title" content="Minha rotina">
-<meta name="theme-color" content="#FBF3F4">
+<meta name="theme-color" content="#121015">
+<meta name="color-scheme" content="dark">
 <title>Minha rotina</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" type="image/png" href="icon-192.png">
 <style>
 :root{
-  --paper:#FBF3F4;
-  --card:#FFFFFF;
-  --ink:#3D2B42;
-  --muted:#917D95;
-  --rose:#D9668E;
-  --rose-soft:#F8DCE5;
-  --lilac:#E4D6F7;
-  --lilac-ink:#6B4A86;
-  --peach:#FFD9C2;
-  --line:#F1E3E8;
-  --ok:#5BAA84;
+  color-scheme:dark;
+  --paper:#121015;
+  --card:#1D1921;
+  --ink:#F2ECF3;
+  --muted:#A499A9;
+  --rose:#D8608C;
+  --rose-soft:#3A2230;
+  --rose-text:#F09BBB;
+  --lilac:#2C2440;
+  --lilac-ink:#CDB9F2;
+  --peach:#3A2A20;
+  --peach-ink:#FFC49C;
+  --line:#2B2530;
+  --ok:#6CCB9B;
+  --ok-bg:#1B3127;
+  --bad:#FF8FB1;
+  --strong:#2A2131;
+  --strong-ink:#FFF6F8;
+  --shadow:rgba(0,0,0,.5);
   --r:22px;
   --r-sm:16px;
   --ring:251.3;
@@ -54,7 +63,7 @@ main{padding:0 20px;max-width:560px;margin:0 auto}
 .hero p{margin:0;font-size:16px}
 .pills{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:6px}
 .pill{background:var(--lilac);color:var(--lilac-ink);border-radius:999px;padding:7px 14px;font-size:14px;font-weight:500}
-.pill.peach{background:var(--peach);color:#8A4A2B}
+.pill.peach{background:var(--peach);color:var(--peach-ink)}
 h2{font-size:19px;font-weight:700;margin:26px 0 10px}
 .group{background:var(--card);border-radius:var(--r);padding:4px 16px;box-shadow:0 1px 0 var(--line)}
 .row{display:flex;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid var(--line)}
@@ -67,7 +76,7 @@ h2{font-size:19px;font-weight:700;margin:26px 0 10px}
 .check.on{background:var(--rose);border-color:var(--rose);color:#fff}
 .x{color:var(--muted);padding:6px;border-radius:10px;display:grid;place-items:center}
 .empty{color:var(--muted);font-size:15px;padding:16px 0}
-.next{background:var(--ink);color:#FFF6F8;border-radius:var(--r);padding:18px 20px;margin-top:14px}
+.next{background:var(--strong);color:var(--strong-ink);border:1px solid var(--line);border-radius:var(--r);padding:18px 20px;margin-top:14px}
 .next small{display:block;opacity:.7;font-size:13px;margin-bottom:4px}
 .next strong{font-size:18px;font-weight:700}
 
@@ -89,9 +98,9 @@ h2{font-size:19px;font-weight:700;margin:26px 0 10px}
 .day span{font-size:12px;color:var(--muted)}
 .day b{font-size:17px;font-weight:700}
 .day i{position:absolute;bottom:6px;width:5px;height:5px;border-radius:50%;background:var(--rose)}
-.day.on{background:var(--ink);color:#FFF6F8}
-.day.on span{color:#E9D6DF}
-.day.on i{background:var(--peach)}
+.day.on{background:var(--rose);color:#fff}
+.day.on span{color:rgba(255,255,255,.85)}
+.day.on i{background:#fff}
 
 /* Estudos */
 .card{background:var(--card);border-radius:var(--r);padding:18px;box-shadow:0 1px 0 var(--line);margin-bottom:12px}
@@ -105,27 +114,27 @@ h2{font-size:19px;font-weight:700;margin:26px 0 10px}
 .total{margin-top:14px;font-size:15px}
 .total b{font-size:20px}
 .chip{border-radius:999px;padding:6px 12px;font-size:13px;font-weight:700;white-space:nowrap}
-.chip.todo{background:var(--rose-soft);color:#9D3F62}
-.chip.doing{background:var(--peach);color:#8A4A2B}
-.chip.done{background:#DDF1E7;color:#2D6B50}
+.chip.todo{background:var(--rose-soft);color:var(--rose-text)}
+.chip.doing{background:var(--peach);color:var(--peach-ink)}
+.chip.done{background:var(--ok-bg);color:var(--ok)}
 .tags{display:flex;flex-wrap:wrap;gap:8px}
 .tag{display:flex;align-items:center;gap:6px;background:var(--lilac);color:var(--lilac-ink);border-radius:999px;padding:7px 8px 7px 14px;font-size:14px;font-weight:500}
 
 /* Navegação */
-nav{position:fixed;left:14px;right:14px;bottom:calc(env(safe-area-inset-bottom) + 10px);background:var(--card);border-radius:28px;display:grid;grid-template-columns:repeat(4,1fr);padding:8px;box-shadow:0 8px 30px rgba(61,43,66,.14);z-index:5;max-width:532px;margin:0 auto}
+nav{position:fixed;left:14px;right:14px;bottom:calc(env(safe-area-inset-bottom) + 10px);background:var(--card);border-radius:28px;display:grid;grid-template-columns:repeat(4,1fr);padding:8px;box-shadow:0 8px 30px var(--shadow);border:1px solid var(--line);z-index:5;max-width:532px;margin:0 auto}
 nav button{display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 0;border-radius:20px;color:var(--muted);font-size:12px;font-weight:500}
 nav button .ico{width:44px;height:30px;display:grid;place-items:center;border-radius:15px;transition:background .2s}
 nav button.active{color:var(--ink);font-weight:700}
 nav button.active .ico{background:var(--lilac);color:var(--lilac-ink)}
 
-.toast{position:fixed;left:16px;right:16px;top:calc(env(safe-area-inset-top) + 10px);max-width:528px;margin:0 auto;background:var(--ink);color:#FFF6F8;border-radius:18px;padding:14px 16px;display:none;z-index:10;box-shadow:0 8px 24px rgba(61,43,66,.25)}
+.toast{position:fixed;left:16px;right:16px;top:calc(env(safe-area-inset-top) + 10px);max-width:528px;margin:0 auto;background:var(--strong);color:var(--strong-ink);border:1px solid var(--line);border-radius:18px;padding:14px 16px;display:none;z-index:10;box-shadow:0 8px 24px var(--shadow)}
 .toast b{display:block;font-weight:700;margin-bottom:2px}
 .toast span{font-size:15px;opacity:.92}
 .note{font-size:13px;color:var(--muted);margin:10px 2px 0}
 .hidden{display:none}
 
 /* Caixa */
-.money{background:var(--ink);color:#FFF6F8;border-radius:var(--r);padding:20px;margin:14px 0 12px}
+.money{background:linear-gradient(145deg,#3A2140,#24192B);color:var(--strong-ink);border:1px solid var(--line);border-radius:var(--r);padding:20px;margin:14px 0 12px}
 .money small{display:block;opacity:.7;font-size:13px}
 .money .big{font-size:34px;font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums;margin:2px 0 14px}
 .money .split{display:grid;grid-template-columns:1fr 1fr;gap:10px}
@@ -142,17 +151,17 @@ nav button.active .ico{background:var(--lilac);color:var(--lilac-ink)}
 .understood p{margin:0 0 10px}
 .understood .inline{margin-top:8px}
 .amt{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
-.amt.in{color:var(--ok)}.amt.out{color:#C2456F}
+.amt.in{color:var(--ok)}.amt.out{color:var(--bad)}
 .catbar{margin:12px 0}
 .catbar .top{display:flex;justify-content:space-between;font-size:14px;margin-bottom:5px}
 .catbar .top span:last-child{color:var(--muted)}
 .catbar .trk{height:9px;background:var(--rose-soft);border-radius:99px;overflow:hidden}
 .catbar .trk i{display:block;height:100%;background:var(--rose);border-radius:99px}
 .gs{display:flex;align-items:center;gap:12px}
-.gs .dot{width:40px;height:40px;border-radius:12px;background:#DDF1E7;color:#2D6B50;display:grid;place-items:center;flex:none}
+.gs .dot{width:40px;height:40px;border-radius:12px;background:var(--ok-bg);color:var(--ok);display:grid;place-items:center;flex:none}
 .seg{display:grid;grid-template-columns:1fr 1fr;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:4px;gap:4px}
 .seg button{padding:9px;border-radius:10px;font-size:14px;font-weight:500;color:var(--muted)}
-.seg button.on{background:var(--rose-soft);color:#9D3F62;font-weight:700}
+.seg button.on{background:var(--rose-soft);color:var(--rose-text);font-weight:700}
 .monthnav{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:15px;text-transform:capitalize}
 .monthnav button{width:32px;height:32px;border-radius:50%;background:var(--card);border:1px solid var(--line);font-size:20px;line-height:1;color:var(--ink)}
 .monthnav span{min-width:130px;text-align:center}
@@ -170,15 +179,16 @@ nav button.active .ico{background:var(--lilac);color:var(--lilac-ink)}
 .crow .p{font-weight:700;font-variant-numeric:tabular-nums}
 nav{grid-template-columns:repeat(5,1fr)}
 nav button .ico{width:40px}
+.lbl{font-size:13px;font-weight:700;color:var(--muted);margin:2px 2px -4px}
 #pl-form .inline{flex-wrap:wrap}
 #pl-form #pl-date{flex-basis:100%}
 .cols .col>:first-child{margin-top:18px}
 .cols .col>.hero:first-child{margin-top:18px}
 
 /* Boas-vindas */
-.welcome{position:fixed;inset:0;background:rgba(61,43,66,.35);display:none;align-items:center;justify-content:center;padding:20px;z-index:20}
+.welcome{position:fixed;inset:0;background:rgba(0,0,0,.65);display:none;align-items:center;justify-content:center;padding:20px;z-index:20}
 .welcome.on{display:flex}
-.wcard{background:var(--paper);border-radius:28px;padding:26px 22px;width:100%;max-width:400px;display:grid;gap:12px;text-align:center;box-shadow:0 20px 50px rgba(61,43,66,.25)}
+.wcard{background:var(--card);border:1px solid var(--line);border-radius:28px;padding:26px 22px;width:100%;max-width:400px;display:grid;gap:12px;text-align:center;box-shadow:0 20px 50px var(--shadow)}
 .wcard h1{margin:0;font-size:26px}
 .wcard p{margin:0 0 4px;color:var(--muted);font-size:15px}
 .wcard img{width:72px;height:72px;border-radius:18px;margin:0 auto}
@@ -224,7 +234,7 @@ nav button .ico{width:40px}
   <div class="pills">
     <span class="pill" id="pill-ev"></span>
     <span class="pill peach" id="pill-study"></span>
-    <button class="pill" id="pill-cash" style="background:#DDF1E7;color:#2D6B50" onclick="show('cash')"></button>
+    <button class="pill" id="pill-cash" style="background:var(--ok-bg);color:var(--ok)" onclick="show('cash')"></button>
   </div>
 
   <div class="next hidden" id="next-box">
@@ -247,9 +257,10 @@ nav button .ico{width:40px}
 
   <h2>Backup</h2>
   <div class="group" style="padding:16px">
-    <div class="inline"><button class="btn line small" onclick="copyBackup()">Copiar backup</button><button class="btn line small" onclick="restore()">Restaurar</button></div>
-    <textarea id="bk" class="field" style="margin-top:10px;min-height:70px;font-size:13px" placeholder="Cole aqui o texto do backup"></textarea>
-    <p class="note">Os dados ficam neste celular. Copie o backup de vez em quando.</p>
+    <div class="gs" style="margin-bottom:12px"><div class="dot" id="bk-ico"></div><div style="flex:1"><b>Cópia de segurança</b><div class="meta" style="font-size:13px;color:var(--muted)" id="bk-last">Nenhum backup feito ainda</div></div></div>
+    <div class="inline"><button class="btn small" onclick="saveBackup()">Salvar backup</button><button class="btn line small" onclick="$('bk-file').click()">Restaurar</button></div>
+    <input type="file" id="bk-file" accept=".json,application/json" class="hidden" onchange="restoreFile(this)">
+    <p class="note">“Salvar backup” cria um arquivo com tudo. No iPhone, escolha <b>Salvar em Arquivos</b> (iCloud Drive) ou o Google Drive. Para recuperar, toque em Restaurar e escolha o arquivo.</p>
   </div>
   </div></div>
 </section>
@@ -330,18 +341,18 @@ nav button .ico{width:40px}
   </div><div class="col">
   <h2 id="au-box" style="scroll-margin-top:20px">Minhas aulas</h2>
   <form class="form" onsubmit="addAula(event)">
-    <input class="field" id="au-sub" list="sub-dl" placeholder="Matéria (ex.: Matemática)" aria-label="Matéria" autocomplete="off" enterkeyhint="next">
-    <datalist id="sub-dl"></datalist>
-    <input class="field" id="au-title" placeholder="Aula (ex.: Aula 3, equações)" aria-label="Nome da aula" autocomplete="off">
+    <label class="lbl" for="au-subsel">Matéria</label>
+    <select class="field" id="au-subsel" onchange="subChanged()"></select>
+    <input class="field hidden" id="au-sub" placeholder="Nome da nova matéria (ex.: Inglês)" aria-label="Nome da nova matéria" autocomplete="off" enterkeyhint="next">
+    <label class="lbl" for="au-title">Aula</label>
+    <input class="field" id="au-title" placeholder="Ex.: Aula 1, verbos" autocomplete="off">
     <button class="btn" type="submit">Adicionar aula</button>
   </form>
   <div class="group" id="au-list" style="margin-top:12px"></div>
 
   <h2>Matérias</h2>
-  <form class="form" onsubmit="addSubject(event)">
-    <div class="inline"><input class="field" id="sb-name" placeholder="Ex.: Matemática" required><button class="btn soft" type="submit">Adicionar</button></div>
-  </form>
-  <div class="tags" id="sb-list" style="margin-top:10px"></div>
+  <p class="note" style="margin:-4px 2px 10px">Para criar uma matéria, escolha “Nova matéria” no cadastro de aula acima.</p>
+  <div class="tags" id="sb-list"></div>
   </div></div>
 </section>
 
@@ -457,13 +468,14 @@ const ICONS={
   cash:'<rect x="3.5" y="6.5" width="17" height="12" rx="3.5"/><path d="M3.5 10.5h17"/><path d="M7.5 15h3"/>',
   calplus:'<rect x="4" y="5" width="16" height="15" rx="4"/><path d="M4 10h16M9 3.5v3M15 3.5v3M12 12.5v5M9.5 15h5"/>',
   calok:'<rect x="4" y="5" width="16" height="15" rx="4"/><path d="M4 10h16M9 3.5v3M15 3.5v3M9.3 15l2 2 3.6-3.8"/>',
+  shield:'<path d="M12 3.5l7 2.8v5.2c0 4.3-3 7.6-7 9-4-1.4-7-4.7-7-9V6.3z"/><path d="M9 12l2.2 2.2L15.5 10"/>',
   sheet:'<rect x="5" y="3.5" width="14" height="17" rx="3"/><path d="M5 9h14M5 14.5h14M11 9v11.5"/>'
 };
 function ic(n,s){s=s||20;return '<svg width="'+s+'" height="'+s+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+ICONS[n]+'</svg>';}
 function paintIcons(){
   $('i-home').innerHTML=ic('home',22);$('i-cal').innerHTML=ic('cal',22);
   $('i-tasks').innerHTML=ic('tasks',22);$('i-study').innerHTML=ic('study',22);
-  $('i-cash').innerHTML=ic('cash',22);$('cx-gs-ico').innerHTML=ic('sheet',22);
+  $('i-cash').innerHTML=ic('cash',22);$('cx-gs-ico').innerHTML=ic('sheet',22);$('bk-ico').innerHTML=ic('shield',22);
 }
 
 function show(v){
@@ -613,7 +625,7 @@ function renderStudy(){
   $('wk-total').innerHTML='Você estudou <b>'+total+' min</b> nesta semana.';
   const plan=S.plan.filter(p=>p.date>=wk[0]).sort(byDT);
   $('pl-list').innerHTML=plan.map(planRow).join('')||'<div class="empty">Nada planejado a partir desta semana.</div>';
-  $('au-list').innerHTML=S.aulas.map(a=>
+  $('au-list').innerHTML=[...S.aulas].sort((a,b)=>a.subject.localeCompare(b.subject,'pt-BR')).map(a=>
     '<div class="row"><div class="t"><div class="name">'+esc(a.title)+'</div><div class="meta">'+esc(a.subject)+' · '+(a.minutes||0)+' min estudados</div></div>'
     +'<button class="chip '+a.status+'" onclick="cycleAula(\''+a.id+'\')" aria-label="Mudar status">'+STATUS[a.status]+'</button>'
     +'<button class="x" onclick="delAula(\''+a.id+'\')" aria-label="Excluir">'+ic('x',16)+'</button></div>').join('')
@@ -625,10 +637,14 @@ function renderStudy(){
 const STATUS={todo:'A fazer',doing:'Estudando',done:'Feita'};
 function fillSelects(){
   const keepTimer=$('st-aula').value, keepPlan=$('pl-aula').value;
-  const aulasOpts=S.aulas.map(a=>'<option value="'+a.id+'">'+esc(a.subject)+' · '+esc(a.title)+'</option>').join('');
+  const subs=[...new Set(S.aulas.map(a=>a.subject))].sort((a,b)=>a.localeCompare(b,'pt-BR'));
+  const aulasOpts=subs.map(s=>'<optgroup label="'+esc(s)+'">'+S.aulas.filter(a=>a.subject===s).map(a=>'<option value="'+a.id+'">'+esc(s)+' · '+esc(a.title)+'</option>').join('')+'</optgroup>').join('');
   $('st-aula').innerHTML=aulasOpts;
   $('pl-aula').innerHTML=aulasOpts;
-  $('sub-dl').innerHTML=S.subjects.map(s=>'<option value="'+esc(s)+'"></option>').join('');
+  const keepSub=$('au-subsel').value;
+  $('au-subsel').innerHTML=S.subjects.map(s=>'<option value="'+esc(s)+'">'+esc(s)+'</option>').join('')+'<option value="__new">+ Nova matéria…</option>';
+  $('au-subsel').value=S.subjects.includes(keepSub)||keepSub==='__new'?keepSub:(S.subjects[0]||'__new');
+  subChanged(true);
   const none=!S.aulas.length;
   $('st-empty').classList.toggle('hidden',!none);$('st-main').classList.toggle('hidden',none);
   $('pl-empty').classList.toggle('hidden',!none);$('pl-form').classList.toggle('hidden',none);
@@ -638,18 +654,30 @@ function fillSelects(){
 }
 function addAula(e){
   e.preventDefault();
-  let sub=$('au-sub').value.trim().slice(0,60);const title=$('au-title').value.trim().slice(0,120);
-  if(!sub){toast('Aulas','Escreva a matéria, por exemplo Matemática.');$('au-sub').focus();return;}
+  const isNew=$('au-subsel').value==='__new';
+  let sub=(isNew?$('au-sub').value:$('au-subsel').value).trim().slice(0,60);const title=$('au-title').value.trim().slice(0,120);
+  if(!sub){toast('Aulas','Escreva o nome da nova matéria, por exemplo Inglês.');$('au-sub').focus();return;}
   if(!title){toast('Aulas','Escreva o nome da aula, por exemplo Aula 1.');$('au-title').focus();return;}
   const same=S.subjects.find(s=>s.toLowerCase()===sub.toLowerCase());
   if(same)sub=same;else S.subjects.push(sub);
-  S.aulas.push({id:uid(),subject:sub,title:title,status:'todo',minutes:0});
-  $('au-title').value='';
-  save();render();
-  toast('Aula cadastrada',sub+' · '+title+'. Agora ela aparece no cronômetro e no planejamento.');
+  if(S.aulas.some(a=>a.subject===sub&&a.title.toLowerCase()===title.toLowerCase())){toast('Aulas','A aula “'+title+'” de '+sub+' já está cadastrada.');return;}
+  const id=uid();
+  S.aulas.push({id,subject:sub,title:title,status:'todo',minutes:0});
+  $('au-title').value='';$('au-sub').value='';
+  save();
+  $('au-subsel').value=sub;
+  render();
+  $('st-aula').value=id;$('pl-aula').value=id;
+  toast('Aula cadastrada',sub+' · '+title+'. Ela já está escolhida no cronômetro e no planejamento.');
+}
+function subChanged(silent){
+  const n=$('au-subsel').value==='__new';
+  $('au-sub').classList.toggle('hidden',!n);
+  if(n&&!silent)$('au-sub').focus();
 }
 function goAula(){
-  $('au-sub').focus({preventScroll:true});
+  const el=$('au-subsel').value==='__new'?$('au-sub'):$('au-title');
+  el.focus({preventScroll:true});
   $('au-box').scrollIntoView({behavior:'smooth',block:'start'});
 }
 function cycleAula(id){
@@ -658,14 +686,14 @@ function cycleAula(id){
   save();render();
 }
 function delAula(id){S.aulas=S.aulas.filter(z=>z.id!==id);save();render();}
-function addSubject(e){
-  e.preventDefault();
-  const n=$('sb-name').value.trim();
-  if(!n||S.subjects.includes(n))return;
-  S.subjects.push(n);$('sb-name').value='';
-  save();render();
+function delSubject(i){
+  const s=S.subjects[i];if(s===undefined)return;
+  const n=S.aulas.filter(a=>a.subject===s).length;
+  if(!confirm(n?'Excluir a matéria '+s+' e as '+n+' aula(s) dela?':'Excluir a matéria '+s+'?'))return;
+  const ids=new Set(S.aulas.filter(a=>a.subject===s).map(a=>a.id));
+  S.aulas=S.aulas.filter(a=>!ids.has(a.id));S.plan=S.plan.filter(p=>!ids.has(p.aulaId));
+  S.subjects.splice(i,1);save();render();
 }
-function delSubject(i){S.subjects.splice(i,1);save();render();}
 function addPlan(e){
   e.preventDefault();
   const aulaId=$('pl-aula').value;if(!aulaId)return;
@@ -689,10 +717,10 @@ function buildICS(id,title,date,time,dur){
   if(time){
     const st=new Date(date+'T'+time),en=new Date(st.getTime()+dur*60000);
     const f=x=>ds(x).replace(/-/g,'')+'T'+pad(x.getHours())+pad(x.getMinutes())+'00';
-    L.push('DTSTART:'+f(st),'DTEND:'+f(en),'SUMMARY:'+icsEsc(title),...alarm('-PT15M'),...alarm('PT0M'));
+    L.push('DTSTART:'+f(st),'DTEND:'+f(en),'SUMMARY:'+icsEsc(title),...alarm('-P1D'));
   }else{
     const n=new Date(date+'T12:00');n.setDate(n.getDate()+1);
-    L.push('DTSTART;VALUE=DATE:'+date.replace(/-/g,''),'DTEND;VALUE=DATE:'+ds(n).replace(/-/g,''),'SUMMARY:'+icsEsc(title),...alarm('PT9H'));
+    L.push('DTSTART;VALUE=DATE:'+date.replace(/-/g,''),'DTEND;VALUE=DATE:'+ds(n).replace(/-/g,''),'SUMMARY:'+icsEsc(title),...alarm('-PT15H'));
   }
   L.push('END:VEVENT','END:VCALENDAR');
   return L.join('\r\n');
@@ -711,7 +739,7 @@ function toCal(kind,id){
   else{const a=document.createElement('a');a.href=url;a.download='lembrete.ics';document.body.appendChild(a);a.click();a.remove();}
   setTimeout(()=>URL.revokeObjectURL(url),60000);
   it.inCal=true;save();render();
-  toast('Calendário',it.time?'Toque em “Adicionar” no Calendário. O iPhone avisa 15 min antes e na hora.':'Toque em “Adicionar” no Calendário. O iPhone avisa às 9h do dia.');
+  toast('Calendário',it.time?'Toque em “Adicionar” no Calendário. O iPhone avisa 1 dia antes, no mesmo horário.':'Toque em “Adicionar” no Calendário. O iPhone avisa às 9h do dia anterior.');
 }
 
 /* ---------- avisos ---------- */
@@ -746,18 +774,44 @@ function updNB(){
   const ok='Notification' in window&&Notification.permission==='granted';
   $('notify-btn').style.display=ok?'none':'';
 }
-function copyBackup(){
-  const txt=JSON.stringify(S);
-  const fallback=()=>{$('bk').value=txt;$('bk').select();toast('Backup','Copie o texto da caixa abaixo.');};
-  try{navigator.clipboard.writeText(txt).then(()=>toast('Backup','Copiado. Guarde em uma nota.')).catch(fallback);}catch(e){fallback();}
-}
-function restore(){
+async function saveBackup(){
+  const name='minha-rotina-backup-'+today()+'.json';
+  const prev=S.lastBackup;S.lastBackup=today();
+  const txt=JSON.stringify({app:'minha-rotina',version:1,savedAt:new Date().toISOString(),data:S},null,1);
   try{
-    const o=JSON.parse($('bk').value);
-    if(!o||!Array.isArray(o.tasks))throw new Error('x');
-    S=Object.assign({},EMPTY,o);save();render();
-    toast('Restaurado','Seus dados foram carregados.');
-  }catch(e){toast('Restaurar','Esse texto não é um backup válido.');}
+    const file=new File([txt],name,{type:'application/json'});
+    if(navigator.canShare&&navigator.canShare({files:[file]})){
+      await navigator.share({files:[file],title:'Backup Minha rotina'});
+    }else{
+      const a=document.createElement('a');a.href=URL.createObjectURL(file);a.download=name;document.body.appendChild(a);a.click();a.remove();
+      setTimeout(()=>URL.revokeObjectURL(a.href),60000);
+    }
+    save();renderBackup();toast('Backup','Arquivo '+name+' criado. Guarde no iCloud Drive ou no Google Drive.');
+  }catch(e){
+    S.lastBackup=prev;
+    if(e&&e.name==='AbortError')toast('Backup','Cancelado. Nada foi salvo.');
+    else toast('Backup','Não consegui criar o arquivo neste aparelho. Tente de novo pelo Safari.');
+  }
+}
+function restoreFile(inp){
+  const f=inp.files&&inp.files[0];inp.value='';if(!f)return;
+  if(f.size>10000000){toast('Restaurar','Arquivo grande demais para ser um backup.');return;}
+  const r=new FileReader();
+  r.onload=()=>{
+    try{
+      const raw=JSON.parse(r.result),o=raw&&raw.app==='minha-rotina'?raw.data:raw;
+      if(!o||!Array.isArray(o.tasks)||!Array.isArray(o.events))throw new Error('x');
+      if(!confirm('Trocar os dados deste aparelho pelos do backup? O que está aqui agora será substituído.'))return;
+      S=Object.assign({},EMPTY,o);save();render();
+      toast('Restaurado','Seus dados foram carregados do backup.');
+    }catch(e){toast('Restaurar','Esse arquivo não é um backup do Minha rotina.');}
+  };
+  r.onerror=()=>toast('Restaurar','Não consegui ler o arquivo.');
+  r.readAsText(f);
+}
+function renderBackup(){
+  const d=S.lastBackup;
+  $('bk-last').textContent=d?'Último backup: '+(d===today()?'hoje':d.slice(8)+'/'+d.slice(5,7)+'/'+d.slice(0,4)):'Nenhum backup feito ainda';
 }
 
 /* ---------- caixa (núcleo do Caixa Rápido: valores em centavos) ---------- */
@@ -821,7 +875,7 @@ function cxCSV(){
 }
 let cxM=today().slice(0,7);
 function cxMonth(n){const d=new Date(cxM+'-15T12:00');d.setMonth(d.getMonth()+n);cxM=ds(d).slice(0,7);cxPend=null;renderCash();}
-const CAT_COLORS=['#D9668E','#8E6BB8','#F2A67E','#5BAA84','#E6B84C','#5C8FD6','#C2456F','#A88BC9','#7FC4C0','#B58B6B','#E58FB0','#917D95'];
+const CAT_COLORS=['#D9668E','#8E6BB8','#F2A67E','#5BAA84','#E6B84C','#5C8FD6','#FF8FB1','#A88BC9','#7FC4C0','#B58B6B','#E58FB0','#A499A9'];
 const pctFmt=x=>(x<10&&x>0?x.toFixed(1).replace('.',','):Math.round(x))+'%';
 function renderChart(ym,tt){
   const by={};S.cash.filter(t=>t.type==='out'&&t.date.startsWith(ym)).forEach(t=>by[t.cat]=(by[t.cat]||0)+t.cents);
@@ -832,7 +886,7 @@ function renderChart(ym,tt){
   cats.forEach(([c,v],i)=>{const len=v/total*C;svg+='<circle cx="60" cy="60" r="48" stroke="'+CAT_COLORS[i%CAT_COLORS.length]+'" stroke-dasharray="'+Math.max(0,len-1.5).toFixed(2)+' '+C.toFixed(2)+'" stroke-dashoffset="'+(-off).toFixed(2)+'"></circle>';off+=len;});
   $('cx-donut').innerHTML=svg;
   if(!tt.out){$('cx-pct').textContent='R$ 0';$('cx-pct-l').textContent='nenhum gasto neste mês';}
-  else if(tt.inc>0){$('cx-pct').textContent=pctFmt(tt.out/tt.inc*100);$('cx-pct').style.color=tt.out>tt.inc?'#C2456F':'';$('cx-pct-l').textContent='da renda já foi gasto';}
+  else if(tt.inc>0){$('cx-pct').textContent=pctFmt(tt.out/tt.inc*100);$('cx-pct').style.color=tt.out>tt.inc?'var(--bad)':'';$('cx-pct-l').textContent='da renda já foi gasto';}
   else{$('cx-pct').textContent=BRL(tt.out/100);$('cx-pct').style.color='';$('cx-pct-l').textContent='gastos · lance a renda para ver os %';}
   $('cx-cats').innerHTML=cats.map(([c,v],i)=>'<div class="crow"><i style="background:'+CAT_COLORS[i%CAT_COLORS.length]+'"></i><div class="t"><div>'+esc(c)+'</div><div class="meta">'+BRL(v/100)+'</div></div><div style="text-align:right"><div class="p">'+pctFmt(v/base*100)+'</div><div class="meta">'+lbl+'</div></div></div>').join('')
     ||'<div class="empty" style="padding:4px 0;text-align:center">Os gastos do mês aparecem aqui, separados por tipo.</div>';
@@ -861,7 +915,7 @@ function renderCash(){
 }
 
 /* ---------- ciclo ---------- */
-function render(){renderHome();renderCal();renderTasks();renderStudy();renderCash();}
+function render(){renderHome();renderCal();renderTasks();renderStudy();renderCash();renderBackup();}
 
 $('tk-date').value=today();
 $('pl-date').value=today();
