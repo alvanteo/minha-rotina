@@ -1473,12 +1473,21 @@ const gReady=()=>!!GOOGLE_CLIENT_ID;
 const gValid=()=>!!(G.token&&Date.now()<G.exp);
 function gSaveState(){try{localStorage.setItem(GK,JSON.stringify(G));}catch(e){}}
 function gRedirectUri(){return location.origin+location.pathname.replace(/index\.html$/,'');}
-function gLogin(hint){
+function gLogin(hint,silent){
   if(!gReady()){toast('Conta Google','O login ainda está sendo configurado.');return;}
-  G.state=uid()+uid();gSaveState();
+  G.state=uid()+uid();if(silent)G.silent=true;else delete G.silent;gSaveState();
   const p=new URLSearchParams({client_id:GOOGLE_CLIENT_ID,redirect_uri:gRedirectUri(),response_type:'token',scope:G_SCOPE,include_granted_scopes:'true',state:G.state});
   if(hint||G.email)p.set('login_hint',hint||G.email);else p.set('prompt','select_account');
+  if(silent)p.set('prompt','none');
   location.assign('https://accounts.google.com/o/oauth2/v2/auth?'+p.toString());
+}
+// Renova o acesso sozinho (o Google libera por cerca de 1 hora). Só ao abrir ou voltar ao app, nunca no meio de um cadastro.
+function gRenew(){
+  if(!gReady()||!G.email||gValid()||!navigator.onLine||gBusy)return false;
+  if(Date.now()-(G.silentAt||0)<10*60000)return false;
+  if(document.querySelector('.sheet-bg.on,.welcome.on'))return false;
+  const a=document.activeElement;if(a&&/INPUT|SELECT|TEXTAREA/.test(a.tagName)&&a.value)return false;
+  G.silentAt=Date.now();gSaveState();gLogin(G.email,true);return true;
 }
 function gPrimary(){if(G.email&&gValid()&&G.file)window.open('https://docs.google.com/spreadsheets/d/'+G.file+'/edit','_blank','noopener');else gLogin();}
 async function gHandleRedirect(){
@@ -1486,9 +1495,10 @@ async function gHandleRedirect(){
   const h=new URLSearchParams(location.hash.slice(1));
   if(!h.has('access_token')&&!h.has('error'))return false;
   history.replaceState(null,'',location.pathname+location.search);
-  if(h.get('state')!==G.state){toast('Conta Google','O login não pôde ser confirmado. Tente de novo.');return false;}
+  const silent=!!G.silent;delete G.silent;
+  if(h.get('state')!==G.state){gSaveState();if(!silent)toast('Conta Google','O login não pôde ser confirmado. Tente de novo.');return false;}
   delete G.state;
-  if(h.get('error')){gSaveState();toast('Conta Google',h.get('error')==='access_denied'?'Login cancelado. Seus dados continuam neste aparelho.':'O Google não autorizou o login. Tente de novo.');return false;}
+  if(h.get('error')){gSaveState();if(silent)return false;toast('Conta Google',h.get('error')==='access_denied'?'Login cancelado. Seus dados continuam neste aparelho.':'O Google não autorizou o login. Tente de novo.');return false;}
   if(!(h.get('scope')||'').includes('drive.file')){gSaveState();toast('Conta Google','Para salvar a planilha, marque a permissão do Google Drive ao entrar.');return false;}
   G.token=h.get('access_token');G.exp=Date.now()+(parseInt(h.get('expires_in'),10)||3600)*1000-60000;gSaveState();
   return true;
@@ -1611,12 +1621,13 @@ function gFail(e){
   G.pending=true;gSaveState();
   gMsg=e&&e.message==='expired'?'':!navigator.onLine?'':'Não consegui sincronizar agora. Seus dados estão salvos neste aparelho.';
   G.lastErr=e&&e.message&&e.message!=='expired'?String(e.message).slice(0,300):'';gSaveState();
+  if(e&&/Google (429|5\d\d)/.test(e.message)){gMsg='O Google pediu uma pausa curta. Tento de novo sozinho em instantes.';G.lastErr='';clearTimeout(gTimer);gTimer=setTimeout(()=>gSync(false),30000);}
   renderGoogle();
 }
 function gQueue(){
   if(!G.email)return;
   G.pending=true;gSaveState();clearTimeout(gTimer);
-  if(gValid()&&G.file)gTimer=setTimeout(()=>gSync(false),1500);
+  if(gValid()&&G.file)gTimer=setTimeout(()=>gSync(false),3000);
   renderGoogle();
 }
 function gSyncNow(){if(gValid()&&G.file)gSync(false);else gLogin();}
@@ -1638,11 +1649,18 @@ function renderGoogle(){
   if(!gReady()){txt='Em configuração. Por enquanto os dados ficam só neste aparelho.';cx=txt;note='';}
   else if(!G.email){txt='Desconectado · os dados ficam só neste aparelho';acts='<button class="btn small" onclick="gLogin()">Entrar com Google</button>';note='Entre para guardar tudo numa planilha só sua, no seu Google Drive, e ver também no computador.';cx=txt;}
   else{
-    const st=!navigator.onLine?'Sem internet · tudo fica salvo neste aparelho':gBusy?'Sincronizando…':gMsg?gMsg:G.pending?(gValid()?'Salvando…':'Alterações para enviar · toque em Sincronizar'):(G.lastSync?'Sincronizado às '+hhmm(G.lastSync):'Conectado');
+    const when=t=>{const d=new Date(t),hm=hhmm(t);return ds(d)===today()?'às '+hm:ds(d)===addDays(today(),-1)?'ontem às '+hm:'em '+pad(d.getDate())+'/'+pad(d.getMonth()+1)+' às '+hm;};
+    const st=!navigator.onLine?'Sem internet · tudo fica salvo neste celular e vai para a planilha quando a internet voltar'
+      :gBusy?'Salvando na sua planilha…'
+      :gMsg?gMsg
+      :G.pending?(gValid()?'Salvando na sua planilha…':'Alterações guardadas no celular · toque em Sincronizar para enviar')
+      :(G.lastSync?'✓ Salvo automaticamente na sua planilha '+when(G.lastSync):'Conectado');
     txt=G.email+' · '+st;cx=st;
     acts=(G.file&&gValid()?'<button class="btn small" onclick="gPrimary()">Abrir planilha</button>':'')
       +'<button class="btn line small" onclick="gSyncNow()">Sincronizar</button><button class="btn line small" onclick="gLogout()">Sair</button>';
-    note=gMsg&&G.lastErr?(/sem espaço/.test(G.lastErr)?G.lastErr.replace(/\s*\[.*\]$/,''):'Detalhe para o suporte: '+G.lastErr):gValid()?'':'Por segurança, o Google pede para entrar de novo de tempos em tempos. Seus dados não se perdem.';
+    note=gMsg&&G.lastErr?(/sem espaço/.test(G.lastErr)?G.lastErr.replace(/\s*\[.*\]$/,''):'Detalhe para o suporte: '+G.lastErr)
+      :gValid()?'Tudo o que você muda vai sozinho para a planilha em poucos segundos. Não precisa apertar nada.'
+      :'Por segurança, o Google pede para confirmar a conta de tempos em tempos. O app faz isso sozinho quando você abre; se não conseguir, toque em Sincronizar. Seus dados não se perdem.';
   }
   $('g-txt').textContent=txt;$('g-actions').innerHTML=acts;$('g-note').textContent=note;$('g-note').classList.toggle('hidden',!note);
   $('cx-gs-txt').textContent=cx;
@@ -1655,12 +1673,13 @@ async function gInit(){
   $('w-start').textContent=gReady()?'Usar sem conta':'Começar';$('w-start').classList.toggle('line',gReady());
   if(!gReady()){renderGoogle();return;}
   const fresh=await gHandleRedirect();
+  if(!fresh&&gRenew())return;
   renderGoogle();
   if(fresh){try{await gAfterLogin();}catch(e){gFail(e);toast('Conta Google',e.message==='expired'?'O login expirou. Tente de novo.':'Entrei na conta, mas não consegui criar a planilha. '+e.message);}}
   else if(G.email&&gValid()){try{await gEnsureFile();await gSync(false);}catch(e){gFail(e);}}
   renderGoogle();
 }
-document.addEventListener('visibilitychange',()=>{if(!document.hidden&&G.email&&gValid()&&G.file)gSync(false);});
+document.addEventListener('visibilitychange',()=>{if(document.hidden||!G.email)return;if(gValid()&&G.file)gSync(false);else gRenew();});
 addEventListener('online',()=>{renderGoogle();if(G.email&&gValid()&&G.file)gSync(false);});
 addEventListener('offline',()=>renderGoogle());
 function cxCSV(){
