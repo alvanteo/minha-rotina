@@ -1518,13 +1518,36 @@ async function gAfterLogin(){
   await gSync(true);
 }
 async function gEnsureFile(){
-  if(G.file){try{const f=await gFetch(DRIVE+'/files/'+G.file+'?fields=id,trashed');if(!f.trashed)return G.file;}catch(e){if(e.message==='expired')throw e;}}
-  const q="trashed = false and appProperties has { key='minhaRotina' and value='v1' }";
-  const r=await gFetch(DRIVE+'/files?'+new URLSearchParams({q,spaces:'drive',fields:'files(id,modifiedTime)',orderBy:'modifiedTime desc',pageSize:'10'}));
-  if(r.files&&r.files.length){G.file=r.files[0].id;gSaveState();return G.file;}
-  const c=await gFetch(SHEETS,{method:'POST',body:JSON.stringify({properties:{title:'Minha rotina'+(G.given?' — '+G.given:''),locale:'pt_BR',timeZone:'America/Sao_Paulo'},sheets:[{properties:{title:'Gastos'}},{properties:{title:'Ciclo'}},{properties:{title:'Tarefas e agenda'}},{properties:{title:'_dados',hidden:true}}]})});
-  await gFetch(DRIVE+'/files/'+c.spreadsheetId,{method:'PATCH',body:JSON.stringify({appProperties:{minhaRotina:'v1'},description:'Criada pelo app Minha rotina. A aba _dados guarda a cópia completa do app; não edite.'})});
-  G.file=c.spreadsheetId;gSaveState();return G.file;
+  let id='';
+  if(G.file){try{const f=await gFetch(DRIVE+'/files/'+G.file+'?fields=id,trashed');if(!f.trashed)id=G.file;}catch(e){if(e.message==='expired')throw e;}}
+  if(!id){
+    const q="trashed = false and appProperties has { key='minhaRotina' and value='v1' }";
+    const r=await gFetch(DRIVE+'/files?'+new URLSearchParams({q,spaces:'drive',fields:'files(id,modifiedTime)',orderBy:'modifiedTime desc',pageSize:'10'}));
+    if(r.files&&r.files.length)id=r.files[0].id;
+  }
+  if(!id){
+    // cria pelo Drive: a permissão "só os arquivos deste app" cobre isso com certeza
+    const c=await gFetch(DRIVE+'/files?fields=id',{method:'POST',body:JSON.stringify({name:'Minha rotina'+(G.given?' — '+G.given:''),mimeType:'application/vnd.google-apps.spreadsheet',appProperties:{minhaRotina:'v1'},description:'Criada pelo app Minha rotina. A aba _dados guarda a cópia completa do app; não edite.'})});
+    id=c.id;
+  }
+  G.file=id;gSaveState();
+  await gEnsureTabs(id);
+  return id;
+}
+async function gEnsureTabs(id){
+  if(G.tabsOk===id)return;
+  const sp=await gFetch(SHEETS+'/'+id+'?fields='+encodeURIComponent('properties.locale,sheets.properties(sheetId,title)'));
+  const tabs=(sp.sheets||[]).map(x=>x.properties),names=tabs.map(t=>t.title),req=[];
+  const want=[['Gastos',false],['Ciclo',false],['Tarefas e agenda',false],['_dados',true]];
+  const unused=tabs.find(t=>!want.some(w=>w[0]===t.title));
+  want.forEach(([t,h],k)=>{
+    if(names.includes(t))return;
+    if(k===0&&unused&&tabs.length===1)req.push({updateSheetProperties:{properties:{sheetId:unused.sheetId,title:t},fields:'title'}});
+    else req.push({addSheet:{properties:{title:t,hidden:h}}});
+  });
+  if(!sp.properties||sp.properties.locale!=='pt_BR')req.unshift({updateSpreadsheetProperties:{properties:{locale:'pt_BR',timeZone:'America/Sao_Paulo'},fields:'locale,timeZone'}});
+  if(req.length)await gFetch(SHEETS+'/'+id+':batchUpdate',{method:'POST',body:JSON.stringify({requests:req})});
+  G.tabsOk=id;gSaveState();
 }
 function gHasContent(o){return !!o&&['tasks','events','aulas','cash','plan','logs'].some(k=>Array.isArray(o[k])&&o[k].length)||!!(o&&o.cycle&&o.cycle.setup);}
 let gAgain=false;
@@ -1572,7 +1595,7 @@ function gRows(D){
 async function gWrite(D){
   const json=JSON.stringify(D),chunks=[];
   for(let i=0;i<json.length;i+=40000)chunks.push([json.slice(i,i+40000)]);
-  const meta=JSON.stringify({app:'minha-rotina',version:2,savedAt:new Date().toISOString()});
+  const meta=JSON.stringify({app:'minha-rotina',version:2,build:'2026-12-10c',savedAt:new Date().toISOString()});
   const R=gRows(D);
   await gFetch(SHEETS+'/'+G.file+'/values:batchClear',{method:'POST',body:JSON.stringify({ranges:['_dados!A:A','Gastos!A:E','Ciclo!A:E','Tarefas e agenda!A:E']})});
   await gFetch(SHEETS+'/'+G.file+'/values:batchUpdate',{method:'POST',body:JSON.stringify({valueInputOption:'RAW',data:[
@@ -1628,7 +1651,7 @@ async function gInit(){
   if(!gReady()){renderGoogle();return;}
   const fresh=await gHandleRedirect();
   renderGoogle();
-  if(fresh){try{await gAfterLogin();}catch(e){gFail(e);toast('Conta Google',e.message==='expired'?'O login expirou. Tente de novo.':'Entrei na conta, mas não consegui abrir a planilha. '+e.message);}}
+  if(fresh){try{await gAfterLogin();}catch(e){gFail(e);toast('Conta Google',e.message==='expired'?'O login expirou. Tente de novo.':'Entrei na conta, mas não consegui preparar a planilha. '+e.message);}}
   else if(G.email&&gValid()){try{await gEnsureFile();await gSync(false);}catch(e){gFail(e);}}
   renderGoogle();
 }
