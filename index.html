@@ -8,6 +8,8 @@
 <meta name="apple-mobile-web-app-title" content="Minha rotina">
 <meta name="theme-color" content="#121015">
 <meta name="color-scheme" content="dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://www.googleapis.com https://sheets.googleapis.com; object-src 'none'; base-uri 'none'; form-action 'none'; worker-src 'self'; manifest-src 'self'">
+<meta name="referrer" content="no-referrer">
 <title>Minha rotina</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
@@ -127,7 +129,7 @@ nav button .ico{width:44px;height:30px;display:grid;place-items:center;border-ra
 nav button.active{color:var(--ink);font-weight:700}
 nav button.active .ico{background:var(--lilac);color:var(--lilac-ink)}
 
-.toast{position:fixed;left:16px;right:16px;top:calc(env(safe-area-inset-top) + 10px);max-width:528px;margin:0 auto;background:var(--strong);color:var(--strong-ink);border:1px solid var(--line);border-radius:18px;padding:14px 16px;display:none;z-index:10;box-shadow:0 8px 24px var(--shadow)}
+.toast{position:fixed;left:16px;right:16px;top:calc(env(safe-area-inset-top) + 10px);max-width:528px;margin:0 auto;background:var(--strong);color:var(--strong-ink);border:1px solid var(--line);border-radius:18px;padding:14px 16px;z-index:10;box-shadow:0 8px 24px var(--shadow)}
 .toast b{display:block;font-weight:700;margin-bottom:2px}
 .toast span{font-size:15px;opacity:.92}
 .note{font-size:13px;color:var(--muted);margin:10px 2px 0}
@@ -181,8 +183,8 @@ nav{grid-template-columns:repeat(6,1fr);padding:8px 6px}
 @media (max-width:400px){nav button{font-size:11px}nav button .ico{width:36px}}
 
 /* Créditos */
-.credits{margin-top:36px;padding:16px 2px 4px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:12px;color:var(--muted)}
-.credits .sig{font:700 13px ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--rose-text);letter-spacing:.02em}
+.credits{margin-top:36px;padding:18px 2px 6px;border-top:1px solid var(--line);display:flex;justify-content:center;align-items:center;gap:10px;font-size:12px;color:var(--muted)}
+.credits svg{height:13px;width:auto;display:block}
 
 /* Ciclo */
 :root{--fert:#2F2650;--fert-ink:#C9B4FF;--ov:#9B7BEA}
@@ -243,6 +245,40 @@ nav button .ico{width:40px}
 .wcard p{margin:0 0 4px;color:var(--muted);font-size:15px}
 .wcard img{width:72px;height:72px;border-radius:18px;margin:0 auto}
 .hello#greet{cursor:pointer}
+.wg:not(.hidden){display:grid;gap:10px}
+
+/* Revisão ALVANTEO: cabeçalho, conta, agenda, janelas, toques */
+html{scroll-padding-bottom:110px}
+.top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.acct{position:relative;flex:none;width:46px;height:46px;border-radius:50%;background:var(--card);border:1px solid var(--line);display:grid;place-items:center;color:var(--lilac-ink);margin-top:6px}
+.acct i{position:absolute;top:2px;right:2px;width:11px;height:11px;border-radius:50%;background:var(--peach-ink);border:2px solid var(--paper)}
+.back{display:inline-flex;align-items:center;gap:4px;color:var(--lilac-ink);font-weight:700;padding:10px 12px 10px 4px;margin:-6px 0 0 -4px;min-height:44px}
+.weeknav{display:flex;align-items:center;gap:8px;margin-top:12px;color:var(--muted);font-size:15px}
+.weeknav>button:not(.today-btn){width:44px;height:44px;border-radius:50%;background:var(--card);border:1px solid var(--line);font-size:22px;line-height:1;color:var(--ink);flex:none}
+.weeknav span{flex:1;text-align:center}
+.today-btn{background:var(--lilac);color:var(--lilac-ink);border-radius:999px;padding:10px 14px;font-size:14px;font-weight:700;min-height:44px}
+.check,.x,.chip{position:relative}
+.check::after,.x::after{content:"";position:absolute;inset:-8px}
+.row .t[role=button]{cursor:pointer;border-radius:10px}
+.row .t[role=button]:active{opacity:.6}
+select.chip{appearance:none;-webkit-appearance:none;border:none;font:inherit;font-size:13px;font-weight:700;padding:8px 12px;min-height:36px;text-align:center}
+.sheet-bg.center{align-items:center;padding:20px}
+.askbox{border-radius:24px;max-width:400px;text-align:center}
+.askbox p{margin:0 0 6px;color:var(--muted)}
+.btn.del{color:var(--bad);border-color:var(--rose-soft)}
+.toast{display:none;align-items:center;gap:12px}
+.toast.on{display:flex}
+.t-act{background:var(--rose);color:#fff;font-weight:700;border-radius:12px;padding:10px 14px;flex:none;min-height:44px}
+.nav-more{display:none!important}
+input[type=date],input[type=time]{-webkit-appearance:none;appearance:none;min-width:0;max-width:100%;min-height:50px;display:block}
+input[type=date]::-webkit-date-and-time-value,input[type=time]::-webkit-date-and-time-value{text-align:left}
+.cyform>*,.sheet>*,.form>*,.inline>div,.card>*{min-width:0}
+.namechip{display:inline-flex;align-items:center;gap:6px;margin-top:10px;background:var(--card);border:1px solid var(--line);color:var(--lilac-ink);border-radius:999px;padding:8px 14px 8px 11px;font-size:14px;font-weight:700;min-height:40px}
+.toast{z-index:40}
+.offline{background:var(--peach);color:var(--peach-ink);border-radius:14px;padding:10px 14px;font-size:14px;margin:12px 0 0}
+@media (max-width:400px){nav{left:8px;right:8px;padding:6px 4px}nav button{font-size:11px;gap:2px}nav button .ico{width:34px;height:28px}}
+@media (max-width:350px){nav button{font-size:10px}main{padding:0 14px}}
+@media (min-width:960px){.nav-more{display:flex!important}.top .acct{display:none}.back{display:none}}
 
 /* Computador */
 @media (min-width:960px){
@@ -265,8 +301,10 @@ nav button .ico{width:40px}
 <main>
 
 <section class="view active" id="v-home" aria-label="Início">
-  <h1 class="hello" id="greet" onclick="editName()" title="Toque para mudar seu nome">Olá</h1>
+  <div class="top"><div style="min-width:0"><h1 class="hello" id="greet">Olá</h1>
   <div class="date" id="date"></div>
+  <button class="namechip" onclick="openName()"><span id="greet-pen"></span><span id="name-lbl">Mudar nome</span></button></div>
+  <button class="acct" onclick="show('more')" aria-label="Conta e backup"><span id="i-acct"></span><i id="acct-dot" class="hidden"></i></button></div>
 
   <div class="cols"><div class="col">
   <div class="hero">
@@ -296,6 +334,9 @@ nav button .ico{width:40px}
   <h2>Tarefas de hoje</h2>
   <div class="group" id="home-tasks"></div>
 
+  <div id="home-later-box" class="hidden"><h2>Atrasadas e sem data</h2>
+  <div class="group" id="home-later"></div></div>
+
   <h2>Compromissos</h2>
   <div class="group" id="home-events"></div>
 
@@ -303,9 +344,26 @@ nav button .ico{width:40px}
   <h2>Estudo planejado</h2>
   <div class="group" id="home-plan"></div>
 
-  <button class="btn soft small" id="notify-btn" style="margin-top:20px;width:100%" onclick="askNotify()">Ativar lembretes no celular</button>
-  <p class="note">Estes avisos só aparecem com o app aberto. Para ser avisada mesmo com o celular bloqueado, toque no ícone de calendário ao lado do compromisso, da tarefa ou do estudo.</p>
+  </div></div>
+</section>
 
+<section class="view" id="v-more" aria-label="Conta e backup">
+  <button class="back" onclick="show('home')"><span id="i-back"></span>Início</button>
+  <h1 class="hello">Conta e backup</h1>
+  <div class="cols"><div class="col">
+  <h2>Seu nome</h2>
+  <form class="quick" onsubmit="saveNameMore(event)">
+    <input class="field" id="m-name" placeholder="Como você quer ser chamada?" maxlength="30" autocomplete="given-name" aria-label="Seu nome">
+    <button class="btn" type="submit">Salvar</button>
+  </form>
+  <h2>Conta Google</h2>
+  <div class="group" style="padding:16px" id="g-box">
+    <div class="gs"><div class="dot" id="g-ico"></div><div style="flex:1;min-width:0"><b id="g-title">Guardar na sua conta</b><div class="meta" style="font-size:13px;color:var(--muted);overflow-wrap:anywhere" id="g-txt"></div></div></div>
+    <div class="inline" style="margin-top:12px;flex-wrap:wrap" id="g-actions"></div>
+    <p class="note" id="g-note"></p>
+  </div>
+
+  </div><div class="col">
   <h2>Backup</h2>
   <div class="group" style="padding:16px">
     <div class="gs" style="margin-bottom:12px"><div class="dot" id="bk-ico"></div><div style="flex:1"><b>Cópia de segurança</b><div class="meta" style="font-size:13px;color:var(--muted)" id="bk-last">Nenhum backup feito ainda</div></div></div>
@@ -313,12 +371,17 @@ nav button .ico{width:40px}
     <input type="file" id="bk-file" accept=".json,application/json" class="hidden" onchange="restoreFile(this)">
     <p class="note">“Salvar backup” cria um arquivo com tudo. No iPhone, escolha <b>Salvar em Arquivos</b> (iCloud Drive) ou o Google Drive. Para recuperar, toque em Restaurar e escolha o arquivo.</p>
   </div>
+
+  <h2>Lembretes</h2>
+  <button class="btn soft small" id="notify-btn" style="width:100%" onclick="askNotify()">Ativar lembretes no celular</button>
+  <p class="note">Estes avisos só aparecem com o app aberto. Para ser avisada mesmo com o celular bloqueado, toque no ícone de calendário ao lado do compromisso, da tarefa ou do estudo.</p>
   </div></div>
 </section>
 
 <section class="view" id="v-cal" aria-label="Agenda">
   <h1 class="hello">Agenda</h1>
   <div class="cols"><div class="col">
+  <div class="weeknav"><button onclick="calWeek(-7)" aria-label="Semana anterior">‹</button><span id="wk-label"></span><button onclick="calWeek(7)" aria-label="Próxima semana">›</button><button class="today-btn hidden" id="cal-today" onclick="pickDay(today())">Hoje</button></div>
   <div class="strip" id="strip"></div>
   <h2 id="cal-title"></h2>
   <form class="form" onsubmit="addEvent(event)">
@@ -448,13 +511,13 @@ nav button .ico{width:40px}
   <div class="card">
     <div class="gs">
       <div class="dot" id="cx-gs-ico"></div>
-      <div style="flex:1"><b>Guardar na sua planilha</b><div class="meta" style="font-size:13px;color:var(--muted)" id="cx-gs-txt">Desconectado · os dados ficam só neste celular</div></div>
+      <div style="flex:1;min-width:0"><b>Guardar na sua planilha</b><div class="meta" style="font-size:13px;color:var(--muted);overflow-wrap:anywhere" id="cx-gs-txt">Desconectado · os dados ficam só neste celular</div></div>
     </div>
     <div class="inline" style="margin-top:14px">
-      <button class="btn soft small" onclick="cxGoogle()">Entrar com Google</button>
+      <button class="btn soft small" id="cx-g-btn" onclick="gPrimary()">Entrar com Google</button>
       <button class="btn line small" onclick="cxCSV()">Baixar planilha (CSV)</button>
     </div>
-    <p class="note">Gratuito: usa a sua conta Google e cria uma planilha só sua no Drive.</p>
+    <p class="note">Gratuito: os gastos vão para a aba “Gastos” de uma planilha só sua, no seu Google Drive.</p>
   </div>
   </div></div>
 </section>
@@ -538,7 +601,7 @@ nav button .ico{width:40px}
   </div>
 </section>
 
-<footer class="credits"><span>Créditos</span><span class="sig">by Rudeboybrdev</span></footer>
+<footer class="credits"><span>Desenvolvido por</span><svg role="img" aria-label="ALVANTEO" xmlns="http://www.w3.org/2000/svg" viewBox="-4 -46 1000.46 152"><g transform="translate(-26.92 -53.46) scale(0.67)"><path fill="#FAFAFC" d="M40 20 172.84 96 40 172 40 132.74 103.64 96 40 59.26Z"/><path fill="#8A84FF" d="M40 196 216 196 216 228 40 228Z"/></g><g transform="translate(154.46 0)"><path fill="#FAFAFC" d="M0 100 41 0 64 0 25 100ZM48 0 71 0 112 100 87 100ZM30 63 82 63 82 81 30 81ZM124 0 146 0 146 100 124 100ZM124 81 206 81 206 100 124 100ZM194 0 219 0 258 100 235 100ZM281 0 306 0 265 100 242 100ZM292 100 333 0 356 0 317 100ZM340 0 363 0 404 100 379 100ZM322 63 374 63 374 81 322 81ZM416 0 438 0 438 100 416 100ZM492 0 514 0 514 100 492 100ZM416 0 443 0 514 100 487 100ZM523 0 617 0 617 19 523 19ZM559 0 581 0 581 100 559 100ZM625 0 647 0 647 100 625 100ZM625 0 705 0 705 19 625 19ZM625 41 697 41 697 59 625 59ZM625 81 707 81 707 100 625 100ZM780 -1.5C822.920 -1.5 838 11.89 838 50C838 88.11 822.92 101.5 780 101.5C737.08 101.5 722 88.11 722 50C722 11.89 737.08 -1.5 780 -1.5ZM780 18.5C755.5 18.5 745 27.95 745 50C745 72.05 755.5 81.5 780 81.5C804.5 81.5 815 72.05 815 50C815 27.95 804.5 18.5 780 18.5Z"/></g></svg></footer>
 </main>
 
 <div class="sheet-bg" id="cy-sheet" onclick="if(event.target===this)closeDay()">
@@ -556,17 +619,58 @@ nav button .ico{width:40px}
   </div>
 </div>
 
+<div class="sheet-bg" id="ed-sheet" onclick="if(event.target===this)closeEdit()">
+  <form class="sheet" role="dialog" aria-modal="true" aria-labelledby="ed-title" onsubmit="saveEdit(event)">
+    <h3 id="ed-title">Editar</h3>
+    <label class="lbl" for="ed-name" id="ed-name-l">Nome</label>
+    <input class="field" id="ed-name" maxlength="120" autocomplete="off">
+    <label class="lbl" for="ed-aula" id="ed-aula-l">Aula</label>
+    <select class="field" id="ed-aula"></select>
+    <div class="inline">
+      <div style="display:grid;gap:6px"><label class="lbl" for="ed-date">Dia</label><input class="field" type="date" id="ed-date"></div>
+      <div style="display:grid;gap:6px"><label class="lbl" for="ed-time">Horário</label><input class="field" type="time" id="ed-time"></div>
+    </div>
+    <div id="ed-min-w" style="display:grid;gap:6px"><label class="lbl" for="ed-min">Minutos de estudo</label><input class="field" type="number" id="ed-min" min="5" max="600" step="5"></div>
+    <div class="inline" style="margin-top:6px"><button class="btn" type="submit">Salvar</button><button class="btn line" type="button" onclick="closeEdit()">Cancelar</button></div>
+    <button class="btn line del" type="button" onclick="delFromEdit()">Apagar</button>
+  </form>
+</div>
+
+<div class="sheet-bg center" id="nm-sheet" onclick="if(event.target===this)closeName()">
+  <form class="sheet askbox" role="dialog" aria-modal="true" aria-labelledby="nm-t" onsubmit="saveNameSheet(event)">
+    <h3 id="nm-t">Como você quer ser chamada?</h3>
+    <p>Esse nome aparece na saudação do Início.</p>
+    <input class="field" id="nm-in" maxlength="30" autocomplete="given-name" placeholder="Seu nome" aria-label="Seu nome">
+    <button class="btn" type="submit">Salvar</button>
+    <button class="btn line" type="button" onclick="closeName()">Cancelar</button>
+  </form>
+</div>
+
+<div class="sheet-bg center" id="ask" role="alertdialog" aria-modal="true" aria-labelledby="ask-t">
+  <div class="sheet askbox">
+    <h3 id="ask-t"></h3>
+    <p id="ask-b"></p>
+    <button class="btn" id="ask-ok"></button>
+    <button class="btn line" id="ask-no"></button>
+  </div>
+</div>
+
 <div class="welcome" id="welcome" role="dialog" aria-modal="true" aria-labelledby="w-title">
   <form class="wcard" onsubmit="saveName(event)">
     <img src="icon-192.png" alt="">
     <h1 id="w-title">Boas-vindas!</h1>
-    <p>Aqui você organiza sua rotina, seus estudos, seus gastos e seu ciclo. Tudo fica guardado só neste aparelho.</p>
+    <p>Aqui você organiza sua rotina, seus estudos, seus gastos e seu ciclo.</p>
+    <div id="w-google" class="wg hidden">
+      <button class="btn" type="button" onclick="gLogin()">Entrar com Google</button>
+      <p style="font-size:13px">Seus dados ficam guardados numa planilha só sua, no seu Google Drive, e aparecem em qualquer aparelho.</p>
+      <p style="font-size:13px;margin:4px 0 0">ou use só neste aparelho:</p>
+    </div>
     <input class="field" id="w-name" placeholder="Como você quer ser chamada?" maxlength="30" autocomplete="given-name">
-    <button class="btn" type="submit">Começar</button>
+    <button class="btn" id="w-start" type="submit">Começar</button>
   </form>
 </div>
 
-<div class="toast" id="toast" onclick="this.style.display='none'" role="status"><b id="t-title"></b><span id="t-body"></span></div>
+<div class="toast" id="toast" onclick="hideToast()" role="status"><div style="flex:1;min-width:0"><b id="t-title"></b><span id="t-body"></span></div><button class="t-act hidden" id="t-act"></button></div>
 
 <nav aria-label="Principal">
   <button data-v="home" class="active" onclick="show('home')"><span class="ico" id="i-home"></span>Início</button>
@@ -575,17 +679,20 @@ nav button .ico{width:40px}
   <button data-v="study" onclick="show('study')"><span class="ico" id="i-study"></span>Estudos</button>
   <button data-v="cash" onclick="show('cash')"><span class="ico" id="i-cash"></span>Caixa</button>
   <button data-v="cycle" onclick="show('cycle')"><span class="ico" id="i-cycle"></span>Ciclo</button>
+  <button data-v="more" class="nav-more" onclick="show('more')"><span class="ico" id="i-more"></span>Conta e backup</button>
 </nav>
 
 <script>
 /* ---------- dados ---------- */
-const KEY='rotina-namorada-v1';
+const TEST_BUILD=location.pathname.includes('/teste');
+const KEY=TEST_BUILD?'rotina-teste-v1':'rotina-namorada-v1';
 const EMPTY={tasks:[],events:[],subjects:[],aulas:[],logs:[],plan:[],cash:[],cycle:null};
 let S=Object.assign({},EMPTY);
 try{const r=localStorage.getItem(KEY);if(r)S=Object.assign({},EMPTY,JSON.parse(r));}catch(e){}
 function saveName(e){e.preventDefault();S.name=$('w-name').value.trim().slice(0,30);save();$('welcome').classList.remove('on');render();}
 function editName(){$('w-name').value=S.name||'';$('welcome').classList.add('on');$('w-name').focus();}
-function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){toast('Aviso','Não consegui salvar neste celular.');}}
+function saveLocal(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){toast('Aviso','Não consegui salvar neste celular.');}}
+function save(){S.updatedAt=Date.now();saveLocal();if(typeof gQueue==='function')gQueue();}
 
 /* ---------- utilidades ---------- */
 const $=id=>document.getElementById(id);
@@ -617,26 +724,37 @@ const ICONS={
   calok:'<rect x="4" y="5" width="16" height="15" rx="4"/><path d="M4 10h16M9 3.5v3M15 3.5v3M9.3 15l2 2 3.6-3.8"/>',
   cycle:'<path d="M12 3.5c3 3.6 6 7.2 6 10.5a6 6 0 0 1-12 0c0-3.3 3-6.9 6-10.5z"/><path d="M9.3 14.5a2.8 2.8 0 0 0 2.7 2.4"/>',
   shield:'<path d="M12 3.5l7 2.8v5.2c0 4.3-3 7.6-7 9-4-1.4-7-4.7-7-9V6.3z"/><path d="M9 12l2.2 2.2L15.5 10"/>',
-  sheet:'<rect x="5" y="3.5" width="14" height="17" rx="3"/><path d="M5 9h14M5 14.5h14M11 9v11.5"/>'
+  sheet:'<rect x="5" y="3.5" width="14" height="17" rx="3"/><path d="M5 9h14M5 14.5h14M11 9v11.5"/>',
+  user:'<circle cx="12" cy="8.5" r="3.8"/><path d="M4.8 19.5c1.3-3.3 4-5 7.2-5s5.9 1.7 7.2 5"/>',
+  back:'<path d="M14.5 5.5L8 12l6.5 6.5"/>',
+  pen:'<path d="M5 19l1-4.2L15.6 5.2a2 2 0 0 1 2.8 0l.4.4a2 2 0 0 1 0 2.8L9.2 18 5 19z"/><path d="M13.5 7.3l3.2 3.2"/>'
 };
 function ic(n,s){s=s||20;return '<svg width="'+s+'" height="'+s+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+ICONS[n]+'</svg>';}
 function paintIcons(){
   $('i-home').innerHTML=ic('home',22);$('i-cal').innerHTML=ic('cal',22);
   $('i-tasks').innerHTML=ic('tasks',22);$('i-study').innerHTML=ic('study',22);
-  $('i-cash').innerHTML=ic('cash',22);$('cx-gs-ico').innerHTML=ic('sheet',22);$('bk-ico').innerHTML=ic('shield',22);
+  $('i-cash').innerHTML=ic('cash',22);$('cx-gs-ico').innerHTML=ic('sheet',22);$('bk-ico').innerHTML=ic('shield',22);$('g-ico').innerHTML=ic('sheet',22);
   $('i-cycle').innerHTML=ic('cycle',22);
+  $('i-acct').innerHTML=ic('user',22);$('greet-pen').innerHTML=ic('pen',16);$('i-more').innerHTML=ic('user',22);$('i-back').innerHTML=ic('back',20);
 }
 
 function show(v){
   document.querySelectorAll('.view').forEach(x=>x.classList.toggle('active',x.id==='v-'+v));
   document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x.dataset.v===v));
+  ['cy-sheet','ed-sheet','nm-sheet'].forEach(x=>$(x).classList.remove('on'));
+  if(v==='more')$('m-name').value=S.name||'';
   window.scrollTo(0,0);
 }
+function openName(){$('nm-in').value=S.name||'';$('nm-sheet').classList.add('on');setTimeout(()=>$('nm-in').focus(),50);}
+function closeName(){$('nm-sheet').classList.remove('on');}
+function saveNameSheet(e){e.preventDefault();S.name=$('nm-in').value.trim().slice(0,30);save();closeName();render();toast('Pronto',S.name?'Agora vou te chamar de '+S.name+'.':'Nome apagado.');}
+function saveNameMore(e){e.preventDefault();S.name=$('m-name').value.trim().slice(0,30);save();render();toast('Pronto','Nome salvo.');}
 
 /* ---------- início ---------- */
 function renderHome(){
   const t=today(),now=new Date(),h=now.getHours();
   $('greet').textContent=(h<12?'Bom dia':h<18?'Boa tarde':'Boa noite')+(S.name?', '+S.name:'')+'!';
+  $('name-lbl').textContent=S.name?'Mudar nome':'Como quer ser chamada?';
   const cm=cxTotals(t.slice(0,7));
   $('pill-cash').textContent='Saldo '+BRL(cm.bal/100);
   const cy=cyInfo();
@@ -660,19 +778,27 @@ function renderHome(){
   $('next-box').classList.toggle('hidden',!nx);
   if(nx)$('next-txt').textContent=(nx.time?nx.time+' · ':'')+nx.title;
   $('home-tasks').innerHTML=tk.map(x=>taskRow(x)).join('')||'<div class="empty">Nenhuma tarefa para hoje.</div>';
-  $('home-events').innerHTML=ev.map(e=>'<div class="row"><div class="t"><div class="name">'+esc(e.title)+'</div><div class="meta">'+(e.time||'Sem horário')+'</div></div>'+calBtn('ev',e)+'</div>').join('')||'<div class="empty">Nenhum compromisso hoje.</div>';
+  const later=S.tasks.filter(x=>!x.done&&(!x.date||x.date<t)).sort(byDT);
+  $('home-later-box').classList.toggle('hidden',!later.length);
+  $('home-later').innerHTML=later.map(x=>taskRow(x)).join('');
+  $('home-events').innerHTML=ev.map(e=>'<div class="row">'+editT('ev',e.id,esc(e.title),e.time||'Sem horário')+calBtn('ev',e)+'</div>').join('')||'<div class="empty">Nenhum compromisso hoje.</div>';
+  const oldBk=!S.lastBackup||dDiff(S.lastBackup,t)>14;
+  $('acct-dot').classList.toggle('hidden',!(G.email?(G.pending&&!gValid()):(gHasContent(S)&&oldBk)));
   $('home-plan').innerHTML=pl.map(p=>planRow(p)).join('')||'<div class="empty">Nenhum estudo planejado para hoje.</div>';
 }
 function taskRow(x){
   return '<div class="row"><button class="check '+(x.done?'on':'')+'" onclick="toggleTask(\''+x.id+'\')" aria-label="Concluir tarefa">'+ic('check',16)+'</button>'
-   +'<div class="t"><div class="name '+(x.done?'done':'')+'">'+esc(x.title)+'</div><div class="meta">'+fmtDay(x.date)+(x.time?' · '+x.time:'')+'</div></div>'
+   +editT('tk',x.id,esc(x.title),(!x.done&&x.date&&x.date<today()?'Atrasada · ':'')+fmtDay(x.date)+(x.time?' · '+x.time:''),x.done)
    +(x.done?'':calBtn('tk',x))
    +'<button class="x" onclick="delTask(\''+x.id+'\')" aria-label="Excluir">'+ic('x',16)+'</button></div>';
+}
+function editT(kind,id,name,meta,done){
+  return '<div class="t" role="button" tabindex="0" aria-label="Editar" onclick="openEdit(\''+kind+'\',\''+id+'\')"><div class="name'+(done?' done':'')+'">'+name+'</div><div class="meta">'+meta+'</div></div>';
 }
 function planRow(p){
   const a=S.aulas.find(z=>z.id===p.aulaId);
   return '<div class="row"><button class="check '+(p.done?'on':'')+'" onclick="togglePlan(\''+p.id+'\')" aria-label="Concluir estudo">'+ic('check',16)+'</button>'
-   +'<div class="t"><div class="name '+(p.done?'done':'')+'">'+aulaLabel(a)+'</div><div class="meta">'+fmtDay(p.date)+(p.time?' · '+p.time:'')+' · '+p.minutes+' min</div></div>'
+   +editT('pl',p.id,aulaLabel(a),fmtDay(p.date)+(p.time?' · '+p.time:'')+' · '+p.minutes+' min',p.done)
    +(p.done?'':calBtn('pl',p))
    +'<button class="x" onclick="delPlan(\''+p.id+'\')" aria-label="Excluir">'+ic('x',16)+'</button></div>';
 }
@@ -685,9 +811,12 @@ function weekDates(base){
   return Array.from({length:7},(_,i)=>{const x=new Date(d);x.setDate(d.getDate()+i);return ds(x);});
 }
 function pickDay(d){calDay=d;renderCal();}
+function calWeek(n){calDay=addDays(calDay,n);renderCal();}
 function renderCal(){
   const wk=weekDates(calDay);
   const L=['D','S','T','Q','Q','S','S'];
+  $('wk-label').textContent=wk.includes(today())?'Esta semana':fmtDM(wk[0])+' a '+fmtDM(wk[6]);
+  $('cal-today').classList.toggle('hidden',calDay===today());
   $('strip').innerHTML=wk.map(d=>{
     const dt=new Date(d+'T12:00');
     return '<button class="day '+(d===calDay?'on':'')+'" onclick="pickDay(\''+d+'\')" aria-label="'+fmtDay(d)+'"><span>'+L[dt.getDay()]+'</span><b>'+dt.getDate()+'</b>'
@@ -696,7 +825,7 @@ function renderCal(){
   const sel=new Date(calDay+'T12:00');
   $('cal-title').textContent=sel.toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'});
   $('cal-list').innerHTML=S.events.filter(e=>e.date===calDay).sort(byDT).map(e=>
-    '<div class="row"><div class="t"><div class="name">'+esc(e.title)+'</div><div class="meta">'+(e.time||'Sem horário')+'</div></div>'
+    '<div class="row">'+editT('ev',e.id,esc(e.title),e.time||'Sem horário')
     +calBtn('ev',e)
     +'<button class="x" onclick="delEvent(\''+e.id+'\')" aria-label="Excluir">'+ic('x',16)+'</button></div>').join('')
     ||'<div class="empty">Nenhum compromisso neste dia.</div>';
@@ -708,7 +837,11 @@ function addEvent(e){
   $('ev-title').value='';$('ev-time').value='';
   save();render();
 }
-function delEvent(id){S.events=S.events.filter(x=>x.id!==id);save();render();}
+function undoable(title,body,fn){
+  const snap=JSON.stringify(S);fn();save();fillSelects();render();
+  toast(title,body,false,{label:'Desfazer',fn:()=>{S=clean(JSON.parse(snap));save();fillSelects();render();toast('Pronto','Voltou como estava.');}});
+}
+function delEvent(id){const x=S.events.find(e=>e.id===id);if(x)undoable('Compromisso apagado',x.title,()=>{S.events=S.events.filter(e=>e.id!==id);});}
 
 /* ---------- tarefas ---------- */
 function renderTasks(){
@@ -725,39 +858,53 @@ function addTask(e){
   save();render();
 }
 function toggleTask(id){const x=S.tasks.find(t=>t.id===id);if(x){x.done=!x.done;save();render();}}
-function delTask(id){S.tasks=S.tasks.filter(x=>x.id!==id);save();render();}
+function delTask(id){const x=S.tasks.find(t=>t.id===id);if(x)undoable('Tarefa apagada',x.title,()=>{S.tasks=S.tasks.filter(t=>t.id!==id);});}
 
 /* ---------- estudos ---------- */
-let running=false,base=0,startAt=0,tickId=null;
+let running=false,base=0,startAt=0,tickId=null,tAula='';
+const TK=KEY+':cronometro';
 const elapsed=()=>base+(running?Date.now()-startAt:0);
 function fmtTime(ms){
   const s=Math.floor(ms/1000),h=Math.floor(s/3600),m=Math.floor((s%3600)/60),sec=s%60;
   return (h?h+':':'')+pad(m)+':'+pad(sec);
 }
 function updTimer(){$('st-timer').textContent=fmtTime(elapsed());}
+function tSave(){try{if(running||base)localStorage.setItem(TK,JSON.stringify({running,base,startAt,tAula}));else localStorage.removeItem(TK);}catch(e){}}
+function tUI(){
+  const busy=running||base>0;
+  $('st-btn').innerHTML=running?ic('pause',18)+' Pausar':busy?ic('play',18)+' Continuar':ic('play',18)+' Começar';
+  $('st-aula').disabled=busy;
+  if(busy&&tAula)$('st-aula').value=tAula;
+}
+function tRestore(){
+  try{
+    const t=JSON.parse(localStorage.getItem(TK)||'null');
+    if(!t||!S.aulas.some(a=>a.id===t.tAula)){localStorage.removeItem(TK);return;}
+    running=!!t.running;base=+t.base||0;startAt=+t.startAt||0;tAula=t.tAula;
+    if(running)tickId=setInterval(updTimer,1000);
+    tUI();updTimer();
+  }catch(e){}
+}
 function toggleTimer(){
-  const id=$('st-aula').value;
+  const id=(running||base)?tAula:$('st-aula').value;
   if(!id){toast('Estudos','Cadastre uma aula primeiro.');return;}
   if(running){
     base=elapsed();running=false;clearInterval(tickId);
-    $('st-btn').innerHTML=ic('play',18)+' Continuar';
   }else{
+    tAula=id;
     const a=S.aulas.find(z=>z.id===id);
     if(a&&a.status==='todo'){a.status='doing';save();}
-    startAt=Date.now();running=true;tickId=setInterval(updTimer,1000);
-    $('st-btn').innerHTML=ic('pause',18)+' Pausar';
+    startAt=Date.now();running=true;clearInterval(tickId);tickId=setInterval(updTimer,1000);
   }
-  updTimer();
+  tSave();tUI();updTimer();
 }
 function stopTimer(){
-  const ms=elapsed(),mins=Math.round(ms/60000),id=$('st-aula').value;
+  const ms=elapsed(),mins=Math.round(ms/60000),id=tAula||$('st-aula').value;
   clearInterval(tickId);
-  running=false;base=0;startAt=0;
-  $('st-btn').innerHTML=ic('play',18)+' Começar';
+  running=false;base=0;startAt=0;tAula='';tSave();tUI();
   const a=S.aulas.find(z=>z.id===id);
   if(mins>=1&&a){
-    S.logs.push({id:uid(),date:today(),aulaId:a.id,minutes:mins});
-    a.minutes=(a.minutes||0)+mins;
+    S.logs.push({id:uid(),date:today(),aulaId:a.id,minutes:Math.min(mins,1440)});
     save();
     toast('Estudo salvo',mins+' min em '+a.title);
   }else if(ms>0){
@@ -777,9 +924,10 @@ function renderStudy(){
   $('wk-total').innerHTML='Você estudou <b>'+total+' min</b> nesta semana.';
   const plan=S.plan.filter(p=>p.date>=wk[0]).sort(byDT);
   $('pl-list').innerHTML=plan.map(planRow).join('')||'<div class="empty">Nada planejado a partir desta semana.</div>';
+  const mm={};S.logs.forEach(l=>mm[l.aulaId]=(mm[l.aulaId]||0)+l.minutes);
   $('au-list').innerHTML=[...S.aulas].sort((a,b)=>a.subject.localeCompare(b.subject,'pt-BR')).map(a=>
-    '<div class="row"><div class="t"><div class="name">'+esc(a.title)+'</div><div class="meta">'+esc(a.subject)+' · '+(a.minutes||0)+' min estudados</div></div>'
-    +'<button class="chip '+a.status+'" onclick="cycleAula(\''+a.id+'\')" aria-label="Mudar status">'+STATUS[a.status]+'</button>'
+    '<div class="row"><div class="t"><div class="name">'+esc(a.title)+'</div><div class="meta">'+esc(a.subject)+' · '+(mm[a.id]||0)+' min estudados</div></div>'
+    +'<select class="chip '+a.status+'" onchange="setAula(\''+a.id+'\',this.value)" aria-label="Situação da aula">'+Object.keys(STATUS).map(k=>'<option value="'+k+'"'+(k===a.status?' selected':'')+'>'+STATUS[k]+'</option>').join('')+'</select>'
     +'<button class="x" onclick="delAula(\''+a.id+'\')" aria-label="Excluir">'+ic('x',16)+'</button></div>').join('')
     ||'<div class="empty">Adicione as aulas que você vai fazer.</div>';
   $('sb-list').innerHTML=S.subjects.map((s,i)=>
@@ -801,6 +949,7 @@ function fillSelects(){
   $('st-empty').classList.toggle('hidden',!none);$('st-main').classList.toggle('hidden',none);
   $('pl-empty').classList.toggle('hidden',!none);$('pl-form').classList.toggle('hidden',none);
   if(S.aulas.some(a=>a.id===keepTimer))$('st-aula').value=keepTimer;
+  if((running||base)&&tAula)$('st-aula').value=tAula;
   if(S.aulas.some(a=>a.id===keepPlan))$('pl-aula').value=keepPlan;
   if(!$('pl-date').value)$('pl-date').value=today();
 }
@@ -814,12 +963,12 @@ function addAula(e){
   if(same)sub=same;else S.subjects.push(sub);
   if(S.aulas.some(a=>a.subject===sub&&a.title.toLowerCase()===title.toLowerCase())){toast('Aulas','A aula “'+title+'” de '+sub+' já está cadastrada.');return;}
   const id=uid();
-  S.aulas.push({id,subject:sub,title:title,status:'todo',minutes:0});
+  S.aulas.push({id,subject:sub,title:title,status:'todo'});
   $('au-title').value='';$('au-sub').value='';
   save();
   $('au-subsel').value=sub;
   render();
-  $('st-aula').value=id;$('pl-aula').value=id;
+  if(!(running||base))$('st-aula').value=id;$('pl-aula').value=id;
   toast('Aula cadastrada',sub+' · '+title+'. Ela já está escolhida no cronômetro e no planejamento.');
 }
 function subChanged(silent){
@@ -832,19 +981,20 @@ function goAula(){
   el.focus({preventScroll:true});
   $('au-box').scrollIntoView({behavior:'smooth',block:'start'});
 }
-function cycleAula(id){
+function setAula(id,v){const a=S.aulas.find(z=>z.id===id);if(a&&STATUS[v]){a.status=v;save();render();}}
+function delAula(id){
   const a=S.aulas.find(z=>z.id===id);if(!a)return;
-  a.status=a.status==='todo'?'doing':a.status==='doing'?'done':'todo';
-  save();render();
+  if(tAula===id&&(running||base)){toast('Aulas','Finalize o cronômetro dessa aula antes de apagar.');return;}
+  undoable('Aula apagada',a.subject+' · '+a.title,()=>{S.aulas=S.aulas.filter(z=>z.id!==id);S.plan=S.plan.filter(p=>p.aulaId!==id);});
 }
-function delAula(id){S.aulas=S.aulas.filter(z=>z.id!==id);save();render();}
 function delSubject(i){
   const s=S.subjects[i];if(s===undefined)return;
   const n=S.aulas.filter(a=>a.subject===s).length;
-  if(!confirm(n?'Excluir a matéria '+s+' e as '+n+' aula(s) dela?':'Excluir a matéria '+s+'?'))return;
   const ids=new Set(S.aulas.filter(a=>a.subject===s).map(a=>a.id));
-  S.aulas=S.aulas.filter(a=>!ids.has(a.id));S.plan=S.plan.filter(p=>!ids.has(p.aulaId));
-  S.subjects.splice(i,1);save();render();
+  if(ids.has(tAula)&&(running||base)){toast('Matérias','Finalize o cronômetro antes de apagar esta matéria.');return;}
+  undoable('Matéria apagada',n?s+' e '+plural(n,'aula'):s,()=>{
+    S.aulas=S.aulas.filter(a=>!ids.has(a.id));S.plan=S.plan.filter(p=>!ids.has(p.aulaId));S.subjects=S.subjects.filter(x=>x!==s);
+  });
 }
 function addPlan(e){
   e.preventDefault();
@@ -854,7 +1004,42 @@ function addPlan(e){
   save();render();
 }
 function togglePlan(id){const p=S.plan.find(x=>x.id===id);if(p){p.done=!p.done;save();render();}}
-function delPlan(id){S.plan=S.plan.filter(x=>x.id!==id);save();render();}
+function delPlan(id){if(S.plan.some(x=>x.id===id))undoable('Estudo planejado apagado','',()=>{S.plan=S.plan.filter(x=>x.id!==id);});}
+
+/* ---------- editar ---------- */
+let ed=null;
+const edList=k=>k==='tk'?S.tasks:k==='ev'?S.events:S.plan;
+function openEdit(kind,id){
+  const it=edList(kind).find(x=>x.id===id);if(!it)return;
+  ed={kind,id};const pl=kind==='pl';
+  $('ed-title').textContent=kind==='tk'?'Editar tarefa':kind==='ev'?'Editar compromisso':'Editar estudo planejado';
+  ['ed-name','ed-name-l'].forEach(x=>$(x).classList.toggle('hidden',pl));
+  ['ed-aula','ed-aula-l','ed-min-w'].forEach(x=>$(x).classList.toggle('hidden',!pl));
+  $('ed-name-l').textContent=kind==='tk'?'Tarefa':'Compromisso';
+  $('ed-name').value=it.title||'';$('ed-name').required=!pl;
+  if(pl){$('ed-aula').innerHTML=$('pl-aula').innerHTML;$('ed-aula').value=it.aulaId;$('ed-min').value=it.minutes;}
+  $('ed-date').value=it.date||'';$('ed-date').required=kind!=='tk';$('ed-time').value=it.time||'';
+  $('ed-sheet').classList.add('on');
+}
+function closeEdit(){$('ed-sheet').classList.remove('on');ed=null;}
+function saveEdit(e){
+  e.preventDefault();if(!ed)return;
+  const it=edList(ed.kind).find(x=>x.id===ed.id);if(!it){closeEdit();return;}
+  const date=$('ed-date').value,time=$('ed-time').value;
+  if(date&&!validD(date)){toast('Editar','Escolha uma data válida.');return;}
+  if(ed.kind==='pl'){
+    if(!S.aulas.some(a=>a.id===$('ed-aula').value)){toast('Editar','Escolha uma aula.');return;}
+    it.aulaId=$('ed-aula').value;it.minutes=Math.min(600,Math.max(5,parseInt($('ed-min').value,10)||30));
+  }else{
+    const t=$('ed-name').value.trim().slice(0,120);if(!t){toast('Editar','Escreva um nome.');return;}
+    it.title=t;
+  }
+  if(it.date!==date||it.time!==time){it.notified=false;if(it.inCal)toast('Calendário','Mudou o dia ou o horário: toque no ícone de calendário de novo para atualizar o aviso.');it.inCal=false;}
+  it.date=date;it.time=time;
+  if(ed.kind==='ev'&&date)calDay=date;
+  closeEdit();save();render();
+}
+function delFromEdit(){if(!ed)return;const {kind,id}=ed;closeEdit();({tk:delTask,ev:delEvent,pl:delPlan})[kind](id);}
 
 /* ---------- ciclo menstrual ---------- */
 const FLOWS=[['','Não'],['borra','Só borra'],['leve','Leve'],['media','Média'],['intensa','Intensa']];
@@ -1065,13 +1250,25 @@ function toCal(kind,id){
 }
 
 /* ---------- avisos ---------- */
-let toastTimer=null;
-function toast(t,b,os){
-  $('t-title').textContent=t;$('t-body').textContent=b;
-  $('toast').style.display='block';
+let toastTimer=null,toastAct=null;
+function toast(t,b,os,act){
+  $('t-title').textContent=t;$('t-body').textContent=b||'';
+  toastAct=act||null;$('t-act').classList.toggle('hidden',!act);if(act)$('t-act').textContent=act.label;
+  $('toast').classList.add('on');
   clearTimeout(toastTimer);
-  toastTimer=setTimeout(()=>{$('toast').style.display='none';},5000);
+  toastTimer=setTimeout(hideToast,act?8000:5000);
   if(os){try{if('Notification' in window&&Notification.permission==='granted')new Notification(t,{body:b});}catch(e){}}
+}
+function hideToast(){$('toast').classList.remove('on');toastAct=null;}
+$('t-act').onclick=e=>{e.stopPropagation();const a=toastAct;hideToast();if(a)a.fn();};
+function ask(o){
+  return new Promise(res=>{
+    $('ask-t').textContent=o.title;$('ask-b').textContent=o.body||'';$('ask-b').classList.toggle('hidden',!o.body);
+    const ok=$('ask-ok'),no=$('ask-no');ok.textContent=o.ok||'Confirmar';no.textContent=o.no||'Cancelar';
+    const done=v=>{$('ask').classList.remove('on');ok.onclick=no.onclick=null;res(v);};
+    ok.onclick=()=>done(true);no.onclick=()=>done(false);
+    $('ask').classList.add('on');ok.focus();
+  });
 }
 function checkReminders(){
   const t=today(),n=nowHM();let changed=false;
@@ -1119,14 +1316,15 @@ function restoreFile(inp){
   const f=inp.files&&inp.files[0];inp.value='';if(!f)return;
   if(f.size>10000000){toast('Restaurar','Arquivo grande demais para ser um backup.');return;}
   const r=new FileReader();
-  r.onload=()=>{
+  r.onload=async()=>{
+    let o;
     try{
-      const raw=JSON.parse(r.result),o=raw&&raw.app==='minha-rotina'?raw.data:raw;
+      const raw=JSON.parse(r.result);o=raw&&raw.app==='minha-rotina'?raw.data:raw;
       if(!o||!Array.isArray(o.tasks)||!Array.isArray(o.events))throw new Error('x');
-      if(!confirm('Trocar os dados deste aparelho pelos do backup? O que está aqui agora será substituído.'))return;
-      S=Object.assign({},EMPTY,o);save();render();
-      toast('Restaurado','Seus dados foram carregados do backup.');
-    }catch(e){toast('Restaurar','Esse arquivo não é um backup do Minha rotina.');}
+    }catch(e){toast('Restaurar','Esse arquivo não é um backup do Minha rotina.');return;}
+    if(!(await ask({title:'Restaurar o backup?',body:'Os dados deste aparelho serão trocados pelos do arquivo.',ok:'Restaurar',no:'Cancelar'})))return;
+    const owner=S.owner;S=clean(o);if(owner)S.owner=owner;save();fillSelects();render();
+    toast('Restaurado','Seus dados foram carregados do backup.');
   };
   r.onerror=()=>toast('Restaurar','Não consegui ler o arquivo.');
   r.readAsText(f);
@@ -1178,18 +1376,312 @@ function cxTotals(ym){let inc=0,out=0;for(const t of S.cash){if(!t.date.startsWi
 let cxPend=null,cxF='';
 function cxTry(txt){$('cx-q').value=txt;cxCapture();}
 function cxCapture(e){if(e)e.preventDefault();cxPend=parseCash($('cx-q').value);renderCash();}
-function cxOk(){
+async function cxOk(){
   const p=cxPend;if(!p||!p.ok)return;
   const type=$('cx-pt').value,cat=$('cx-pc').value;
-  if(S.cash.some(t=>t.cents===p.cents&&t.date===p.date&&norm(t.desc)===norm(p.desc))&&!confirm('Parece repetido. Lançar mesmo assim?'))return;
+  if(S.cash.some(t=>t.cents===p.cents&&t.date===p.date&&norm(t.desc)===norm(p.desc))&&!(await ask({title:'Parece repetido',body:'Já existe '+p.desc+' de '+BRL(p.cents/100)+' em '+fmtDay(p.date)+'.',ok:'Lançar mesmo assim',no:'Cancelar'})))return;
+  if(cxPend!==p)return;
   S.cash.push({id:uid(),type,cents:p.cents,desc:p.desc,cat,date:p.date});
   cxPend=null;cxM=p.date.slice(0,7);$('cx-q').value='';save();render();
   toast('Lançado',(type==='in'?'Entrada':'Gasto')+' de '+BRL(p.cents/100)+' em '+cat);
 }
 function cxCancel(){cxPend=null;renderCash();}
-function cxDel(id){const t=S.cash.find(x=>x.id===id);if(!t||!confirm('Apagar "'+t.desc+'"?'))return;S.cash=S.cash.filter(x=>x.id!==id);save();render();}
+function cxDel(id){const t=S.cash.find(x=>x.id===id);if(t)undoable('Lançamento apagado',t.desc+' · '+BRL(t.cents/100),()=>{S.cash=S.cash.filter(x=>x.id!==id);});}
 function cxFilter(f){cxF=f;renderCash();}
-function cxGoogle(){toast('Google Planilhas','Nesta versão de teste o login ainda não está ligado. Na versão final, os lançamentos vão para uma planilha no seu Drive.');}
+
+/* ---------- limpeza dos dados (backup, planilha e aparelho) ---------- */
+// Tudo que vem de fora passa por aqui: só entram campos conhecidos, com tipo e tamanho certos.
+function clean(o){
+  o=o&&typeof o==='object'?o:{};
+  const A=x=>Array.isArray(x)?x.filter(y=>y&&typeof y==='object'):[];
+  const str=(x,n)=>typeof x==='string'?x.slice(0,n):typeof x==='number'?String(x).slice(0,n):'';
+  const seen=new Set(),idv=x=>{let v=typeof x==='string'&&/^[a-z0-9]{1,40}$/i.test(x)?x:uid();while(seen.has(v))v=uid();seen.add(v);return v;};
+  const ref=x=>typeof x==='string'&&/^[a-z0-9]{1,40}$/i.test(x)?x:'';
+  const dt=x=>typeof x==='string'&&validD(x)?x:'';
+  const tm=x=>typeof x==='string'&&/^([01]\d|2[0-3]):[0-5]\d$/.test(x)?x:'';
+  const int=(x,a,b,d)=>{x=Math.round(Number(x));return Number.isFinite(x)?Math.min(b,Math.max(a,x)):d;};
+  const r={};
+  r.tasks=A(o.tasks).map(x=>({id:idv(x.id),title:str(x.title,120)||'Tarefa',date:dt(x.date),time:tm(x.time),done:!!x.done,notified:!!x.notified,inCal:!!x.inCal}));
+  r.events=A(o.events).filter(x=>dt(x.date)).map(x=>({id:idv(x.id),title:str(x.title,120)||'Compromisso',date:x.date,time:tm(x.time),notified:!!x.notified,inCal:!!x.inCal}));
+  r.subjects=[...new Set((Array.isArray(o.subjects)?o.subjects:[]).map(x=>str(x,60).trim()).filter(Boolean))];
+  r.aulas=A(o.aulas).map(x=>({id:idv(x.id),subject:str(x.subject,60).trim()||'Geral',title:str(x.title,120)||'Aula',status:['todo','doing','done'].includes(x.status)?x.status:'todo'}));
+  r.aulas.forEach(a=>{if(!r.subjects.includes(a.subject))r.subjects.push(a.subject);});
+  r.logs=A(o.logs).filter(x=>dt(x.date)).map(x=>({id:idv(x.id),date:x.date,aulaId:ref(x.aulaId),minutes:int(x.minutes,0,1440,0)}));
+  r.plan=A(o.plan).filter(x=>dt(x.date)).map(x=>({id:idv(x.id),date:x.date,time:tm(x.time),aulaId:ref(x.aulaId),minutes:int(x.minutes,5,600,30),done:!!x.done,notified:!!x.notified,inCal:!!x.inCal}));
+  r.cash=A(o.cash).filter(x=>dt(x.date)&&Number.isSafeInteger(x.cents)&&x.cents>0&&x.cents<=999999999999).map(x=>({id:idv(x.id),type:x.type==='in'?'in':'out',cents:x.cents,desc:str(x.desc,120)||'Lançamento',cat:str(x.cat,40)||'Outros',date:x.date}));
+  const c=o.cycle;
+  if(c&&typeof c==='object'){
+    const set=c.set&&typeof c.set==='object'?c.set:{},days={},fl=FLOWS.map(f=>f[0]),src=c.days&&typeof c.days==='object'?c.days:{};
+    for(const d of Object.keys(src)){
+      const x=src[d];if(!validD(d)||!x||typeof x!=='object')continue;
+      const y={flow:fl.includes(x.flow)?x.flow:'',sym:(Array.isArray(x.sym)?x.sym:[]).filter(v=>SYMS.includes(v)),mood:(Array.isArray(x.mood)?x.mood:[]).filter(v=>MOODS.includes(v)),note:str(x.note,200)};
+      if(x.auto)y.auto=true;days[d]=y;
+    }
+    r.cycle={setup:!!c.setup,set:{plen:int(set.plen,1,15,5),clen:int(set.clen,18,60,28)},days};
+  }else r.cycle=null;
+  if(typeof o.name==='string')r.name=o.name.slice(0,30);
+  if(dt(o.lastBackup))r.lastBackup=o.lastBackup;
+  if(typeof o.owner==='string')r.owner=o.owner.slice(0,200);
+  if(Number.isFinite(o.updatedAt))r.updatedAt=o.updatedAt;
+  return r;
+}
+
+/* ---------- juntar alterações de dois aparelhos (item por item) ---------- */
+// base = como estava na última sincronização. Quem mudou desde então ganha; apagado de um lado some dos dois.
+const stab=o=>JSON.stringify(o,(k,v)=>v&&typeof v==='object'&&!Array.isArray(v)?Object.keys(v).sort().reduce((a,q)=>(a[q]=v[q],a),{}):v);
+const same=(a,b)=>stab(a)===stab(b);
+function merge3way(b,l,r,get,keys){
+  const out=[];
+  for(const k of keys){
+    const bx=get(b,k),lx=get(l,k),rx=get(r,k);
+    if(lx!==undefined&&rx!==undefined)out.push([k,same(lx,bx)?rx:lx]);
+    else if(lx!==undefined){if(!(bx!==undefined&&same(lx,bx)))out.push([k,lx]);}
+    else if(rx!==undefined){if(!(bx!==undefined&&same(rx,bx)))out.push([k,rx]);}
+  }
+  return out;
+}
+function mergeList(b,l,r){
+  const M=a=>new Map(a.map(x=>[x.id,x])),B=M(b),L=M(l),R=M(r);
+  const keys=[...new Set([...L.keys(),...R.keys()])];
+  return merge3way(B,L,R,(m,k)=>m.get(k),keys).map(e=>e[1]);
+}
+function merge3(b,l,r){
+  b=b||{};const m={};
+  for(const k of ['tasks','events','aulas','logs','plan','cash'])m[k]=mergeList(b[k]||[],l[k]||[],r[k]||[]);
+  const bs=b.subjects||[],ls=l.subjects||[],rs=r.subjects||[];
+  m.subjects=[...new Set([...ls,...rs])].filter(x=>!(bs.includes(x)&&(!ls.includes(x)||!rs.includes(x))));
+  m.aulas.forEach(a=>{if(!m.subjects.includes(a.subject))m.subjects.push(a.subject);});
+  const bc=b.cycle,lc=l.cycle,rc=r.cycle;
+  if(!lc||!rc)m.cycle=lc||rc||null;
+  else{
+    const d=Object.fromEntries(merge3way(bc?bc.days:{},lc.days,rc.days,(o,k)=>o[k],[...new Set([...Object.keys(lc.days),...Object.keys(rc.days)])]));
+    m.cycle={setup:lc.setup||rc.setup,set:same(lc.set,bc&&bc.set)?rc.set:lc.set,days:d};
+  }
+  for(const k of ['name','lastBackup']){const v=same(l[k],b[k])?r[k]:l[k];if(v!==undefined)m[k]=v;}
+  return m;
+}
+const core=o=>{const c=Object.assign({},o);delete c.owner;delete c.updatedAt;return c;};
+/* ---------- conta Google: login sem janela (funciona no iPhone) e planilha no Drive ---------- */
+// ID público do cliente OAuth (Google Cloud > Clientes). Nunca coloque o client secret aqui.
+const GOOGLE_CLIENT_ID='599684750575-g677ubgoqan3svpkchpa45p24dhjqk9g.apps.googleusercontent.com';
+const G_SCOPE='openid email profile https://www.googleapis.com/auth/drive.file';
+const GK=KEY+':google';
+const SHEETS='https://sheets.googleapis.com/v4/spreadsheets',DRIVE='https://www.googleapis.com/drive/v3';
+let G={};try{G=JSON.parse(localStorage.getItem(GK)||'{}')||{};}catch(e){G={};}
+let gTimer=null,gBusy=false,gMsg='';
+const gReady=()=>!!GOOGLE_CLIENT_ID;
+const gValid=()=>!!(G.token&&Date.now()<G.exp);
+function gSaveState(){try{localStorage.setItem(GK,JSON.stringify(G));}catch(e){}}
+function gRedirectUri(){return location.origin+location.pathname.replace(/index\.html$/,'');}
+function gLogin(hint,silent){
+  if(!gReady()){toast('Conta Google','O login ainda está sendo configurado.');return;}
+  G.state=uid()+uid();if(silent)G.silent=true;else delete G.silent;gSaveState();
+  const p=new URLSearchParams({client_id:GOOGLE_CLIENT_ID,redirect_uri:gRedirectUri(),response_type:'token',scope:G_SCOPE,include_granted_scopes:'true',state:G.state});
+  if(hint||G.email)p.set('login_hint',hint||G.email);else p.set('prompt','select_account');
+  if(silent)p.set('prompt','none');
+  location.assign('https://accounts.google.com/o/oauth2/v2/auth?'+p.toString());
+}
+// Renova o acesso sozinho (o Google libera por cerca de 1 hora). Só ao abrir ou voltar ao app, nunca no meio de um cadastro.
+function gRenew(){
+  if(!gReady()||!G.email||gValid()||!navigator.onLine||gBusy)return false;
+  if(Date.now()-(G.silentAt||0)<10*60000)return false;
+  if(document.querySelector('.sheet-bg.on,.welcome.on'))return false;
+  const a=document.activeElement;if(a&&/INPUT|SELECT|TEXTAREA/.test(a.tagName)&&a.value)return false;
+  G.silentAt=Date.now();gSaveState();gLogin(G.email,true);return true;
+}
+function gPrimary(){if(G.email&&gValid()&&G.file)window.open('https://docs.google.com/spreadsheets/d/'+G.file+'/edit','_blank','noopener');else gLogin();}
+async function gHandleRedirect(){
+  if(!location.hash||location.hash.length<2)return false;
+  const h=new URLSearchParams(location.hash.slice(1));
+  if(!h.has('access_token')&&!h.has('error'))return false;
+  history.replaceState(null,'',location.pathname+location.search);
+  const silent=!!G.silent;delete G.silent;
+  if(h.get('state')!==G.state){gSaveState();if(!silent)toast('Conta Google','O login não pôde ser confirmado. Tente de novo.');return false;}
+  delete G.state;
+  if(h.get('error')){gSaveState();if(silent)return false;toast('Conta Google',h.get('error')==='access_denied'?'Login cancelado. Seus dados continuam neste aparelho.':'O Google não autorizou o login. Tente de novo.');return false;}
+  if(!(h.get('scope')||'').includes('drive.file')){gSaveState();toast('Conta Google','Para salvar a planilha, marque a permissão do Google Drive ao entrar.');return false;}
+  G.token=h.get('access_token');G.exp=Date.now()+(parseInt(h.get('expires_in'),10)||3600)*1000-60000;gSaveState();
+  return true;
+}
+async function gFetch(url,opts){
+  if(!gValid())throw new Error('expired');
+  const r=await fetch(url,Object.assign({},opts,{headers:Object.assign({Authorization:'Bearer '+G.token,'Content-Type':'application/json'},(opts&&opts.headers)||{}),cache:'no-store'}));
+  if(r.status===401){G.token='';gSaveState();throw new Error('expired');}
+  if(!r.ok){
+    let m='',why='';try{const j=(await r.json()).error;m=j.message||'';why=((j.details||[]).find(d=>d.reason)||{}).reason||((j.errors||[])[0]||{}).reason||'';}catch(e){}
+    const where=url.includes('userinfo')?'conta':url.includes('/drive/')?'Drive':'planilha';
+    console.warn('Google',r.status,where,why,m);
+    throw new Error('Google '+r.status+' ('+where+(why?', '+why:'')+')'+(m?': '+m:''));
+  }
+  return r.status===204?{}:r.json();
+}
+async function gAfterLogin(){
+  const u=await gFetch('https://www.googleapis.com/oauth2/v3/userinfo');
+  if(!u.email)throw new Error('Não consegui ler o e-mail da conta.');
+  if(G.email&&G.email!==u.email){delete G.file;}
+  // dados deste aparelho de outra conta: guarda à parte e começa limpo
+  if(S.owner&&S.owner!==u.email){try{localStorage.setItem(KEY+':outra-conta:'+S.owner,JSON.stringify(S));}catch(e){}S=Object.assign({},EMPTY);S.name=undefined;}
+  G.email=u.email;G.given=u.given_name||'';gSaveState();
+  S.owner=u.email;if(S.name===undefined&&G.given)S.name=G.given;saveLocal();render();
+  $('welcome').classList.remove('on');
+  await gEnsureFile();
+  await gSync(true);
+}
+async function gEnsureFile(){
+  let id='';
+  if(G.file){try{const f=await gFetch(DRIVE+'/files/'+G.file+'?fields=id,trashed');if(!f.trashed)id=G.file;}catch(e){if(e.message==='expired')throw e;}}
+  if(!id){
+    const q="trashed = false and appProperties has { key='minhaRotina' and value='v1' }";
+    const r=await gFetch(DRIVE+'/files?'+new URLSearchParams({q,spaces:'drive',fields:'files(id,modifiedTime)',orderBy:'modifiedTime desc',pageSize:'10'}));
+    if(r.files&&r.files.length)id=r.files[0].id;
+  }
+  if(!id){
+    // cria pelo Drive: a permissão "só os arquivos deste app" cobre isso com certeza
+    let c;
+    try{c=await gFetch(DRIVE+'/files?fields=id',{method:'POST',body:JSON.stringify({name:'Minha rotina'+(G.given?' — '+G.given:''),mimeType:'application/vnd.google-apps.spreadsheet',appProperties:{minhaRotina:'v1'},description:'Criada pelo app Minha rotina. A aba _dados guarda a cópia completa do app; não edite.'})});}
+    catch(e){
+      if(/Google 403/.test(e.message))throw new Error('Sua conta Google parece estar sem espaço (o Google dá 15 GB grátis, somando Fotos, Drive e Gmail). Libere espaço em one.google.com/storage e toque em Sincronizar. Seus dados continuam salvos neste aparelho. ['+e.message+']');
+      throw e;
+    }
+    id=c.id;
+  }
+  G.file=id;gSaveState();
+  await gEnsureTabs(id);
+  return id;
+}
+async function gEnsureTabs(id){
+  if(G.tabsOk===id)return;
+  const sp=await gFetch(SHEETS+'/'+id+'?fields='+encodeURIComponent('properties.locale,sheets.properties(sheetId,title)'));
+  const tabs=(sp.sheets||[]).map(x=>x.properties),names=tabs.map(t=>t.title),req=[];
+  const want=[['Gastos',false],['Ciclo',false],['Tarefas e agenda',false],['_dados',true]];
+  const unused=tabs.find(t=>!want.some(w=>w[0]===t.title));
+  want.forEach(([t,h],k)=>{
+    if(names.includes(t))return;
+    if(k===0&&unused&&tabs.length===1)req.push({updateSheetProperties:{properties:{sheetId:unused.sheetId,title:t},fields:'title'}});
+    else req.push({addSheet:{properties:{title:t,hidden:h}}});
+  });
+  if(!sp.properties||sp.properties.locale!=='pt_BR')req.unshift({updateSpreadsheetProperties:{properties:{locale:'pt_BR',timeZone:'America/Sao_Paulo'},fields:'locale,timeZone'}});
+  if(req.length)await gFetch(SHEETS+'/'+id+':batchUpdate',{method:'POST',body:JSON.stringify({requests:req})});
+  G.tabsOk=id;gSaveState();
+}
+function gHasContent(o){return !!o&&['tasks','events','aulas','cash','plan','logs'].some(k=>Array.isArray(o[k])&&o[k].length)||!!(o&&o.cycle&&o.cycle.setup);}
+let gAgain=false;
+const gBaseKey=()=>KEY+':base:'+(G.file||'');
+function gBase(){try{return JSON.parse(localStorage.getItem(gBaseKey())||'null');}catch(e){return null;}}
+function gSetBase(o){try{localStorage.setItem(gBaseKey(),JSON.stringify(o));}catch(e){}}
+async function gSync(initial){
+  if(!G.file||!gValid())return;
+  if(gBusy){gAgain=true;return;}
+  gBusy=true;gMsg='';renderGoogle();
+  try{
+    const r=await gFetch(SHEETS+'/'+G.file+'/values/'+encodeURIComponent('_dados!A1:A'));
+    const rows=(r.values||[]).map(x=>x[0]||'');
+    let remote=null;
+    if(rows.length&&rows[0]){
+      let raw;try{raw=JSON.parse(rows.slice(1).join(''));}catch(e){throw new Error('Os dados da planilha estão danificados.');}
+      if(!raw||!Array.isArray(raw.tasks))throw new Error('Os dados da planilha não estão no formato do app.');
+      remote=core(clean(raw));
+    }
+    const local=core(clean(JSON.parse(JSON.stringify(S))));
+    const merged=remote?merge3(gBase(),local,remote):local;
+    if(!same(merged,local)){
+      const keepName=S.name,t=S.updatedAt;
+      S=clean(merged);S.owner=G.email;S.updatedAt=t;if(S.name===undefined&&keepName!==undefined)S.name=keepName;
+      saveLocal();fillSelects();render();
+      if(S.name!==undefined)$('welcome').classList.remove('on');
+      if(initial&&remote&&gHasContent(remote))toast('Conta Google','Seus dados foram carregados da sua planilha.');
+    }
+    if(!remote||!same(merged,remote))await gWrite(merged);
+    gSetBase(merged);G.pending=false;G.lastSync=Date.now();G.lastErr='';gSaveState();gMsg='';
+  }catch(e){gFail(e);}
+  gBusy=false;renderGoogle();
+  if(gAgain){gAgain=false;gSync(false);}
+}
+function gRows(D){
+  const cash=[['Data','Tipo','Descrição','Categoria','Valor (R$)']].concat([...D.cash].sort((a,b)=>a.date.localeCompare(b.date)).map(t=>[t.date.split('-').reverse().join('/'),t.type==='in'?'Entrada':'Saída',t.desc,t.cat,(t.type==='in'?1:-1)*t.cents/100]));
+  const days=D.cycle&&D.cycle.days?Object.keys(D.cycle.days).sort():[];
+  const FL={borra:'Só borra',leve:'Leve',media:'Média',intensa:'Intensa'};
+  const cyc=[['Data','Menstruação','Sintomas','Humor','Anotação']].concat(days.map(d=>{const x=D.cycle.days[d];return[d.split('-').reverse().join('/'),FL[x.flow]||'',(x.sym||[]).join(', '),(x.mood||[]).join(', '),x.note||''];}));
+  const ag=[['Tipo','Título','Data','Horário','Situação']]
+    .concat(D.events.map(e=>['Compromisso',e.title,e.date?e.date.split('-').reverse().join('/'):'',e.time||'','']))
+    .concat(D.tasks.map(t=>['Tarefa',t.title,t.date?t.date.split('-').reverse().join('/'):'',t.time||'',t.done?'Feita':'Pendente']));
+  return{cash,cyc,ag};
+}
+async function gWrite(D){
+  const json=JSON.stringify(D),chunks=[];
+  for(let i=0;i<json.length;i+=40000)chunks.push([json.slice(i,i+40000)]);
+  const meta=JSON.stringify({app:'minha-rotina',version:2,build:'2026-12-10c',savedAt:new Date().toISOString()});
+  const R=gRows(D);
+  await gFetch(SHEETS+'/'+G.file+'/values:batchClear',{method:'POST',body:JSON.stringify({ranges:['_dados!A:A','Gastos!A:E','Ciclo!A:E','Tarefas e agenda!A:E']})});
+  await gFetch(SHEETS+'/'+G.file+'/values:batchUpdate',{method:'POST',body:JSON.stringify({valueInputOption:'RAW',data:[
+    {range:'_dados!A1',values:[[meta]].concat(chunks)},
+    {range:'Gastos!A1',values:R.cash},{range:'Ciclo!A1',values:R.cyc},{range:'Tarefas e agenda!A1',values:R.ag}]})});
+}
+function gFail(e){
+  G.pending=true;gSaveState();
+  gMsg=e&&e.message==='expired'?'':!navigator.onLine?'':'Não consegui sincronizar agora. Seus dados estão salvos neste aparelho.';
+  G.lastErr=e&&e.message&&e.message!=='expired'?String(e.message).slice(0,300):'';gSaveState();
+  if(e&&/Google (429|5\d\d)/.test(e.message)){gMsg='O Google pediu uma pausa curta. Tento de novo sozinho em instantes.';G.lastErr='';clearTimeout(gTimer);gTimer=setTimeout(()=>gSync(false),30000);}
+  renderGoogle();
+}
+function gQueue(){
+  if(!G.email)return;
+  G.pending=true;gSaveState();clearTimeout(gTimer);
+  if(gValid()&&G.file)gTimer=setTimeout(()=>gSync(false),3000);
+  renderGoogle();
+}
+function gSyncNow(){if(gValid()&&G.file)gSync(false);else gLogin();}
+async function gLogout(){
+  if(!(await ask({title:'Sair da conta Google?',body:'Seus dados continuam salvos na sua planilha.',ok:'Sair',no:'Cancelar'})))return;
+  const wipe=await ask({title:'Apagar os dados deste aparelho?',body:'Recomendado se o aparelho não for seu. Eles voltam quando você entrar de novo.',ok:'Apagar deste aparelho',no:'Manter aqui'});
+  try{localStorage.removeItem(gBaseKey());}catch(e){}
+  G={};gSaveState();
+  if(wipe){S=Object.assign({},EMPTY);try{localStorage.removeItem(KEY);localStorage.removeItem(TK);}catch(e){}}
+  else{delete S.owner;saveLocal();}
+  fillSelects();render();
+  if(wipe)$('welcome').classList.add('on');
+  toast('Conta Google','Você saiu da conta.');
+}
+function renderGoogle(){
+  if(!$('g-txt'))return;
+  const hhmm=t=>new Date(t).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});
+  let txt,acts='',note='',cx;
+  if(!gReady()){txt='Em configuração. Por enquanto os dados ficam só neste aparelho.';cx=txt;note='';}
+  else if(!G.email){txt='Desconectado · os dados ficam só neste aparelho';acts='<button class="btn small" onclick="gLogin()">Entrar com Google</button>';note='Entre para guardar tudo numa planilha só sua, no seu Google Drive, e ver também no computador.';cx=txt;}
+  else{
+    const when=t=>{const d=new Date(t),hm=hhmm(t);return ds(d)===today()?'às '+hm:ds(d)===addDays(today(),-1)?'ontem às '+hm:'em '+pad(d.getDate())+'/'+pad(d.getMonth()+1)+' às '+hm;};
+    const st=!navigator.onLine?'Sem internet · tudo fica salvo neste celular e vai para a planilha quando a internet voltar'
+      :gBusy?'Salvando na sua planilha…'
+      :gMsg?gMsg
+      :G.pending?(gValid()?'Salvando na sua planilha…':'Alterações guardadas no celular · toque em Sincronizar para enviar')
+      :(G.lastSync?'✓ Salvo automaticamente na sua planilha '+when(G.lastSync):'Conectado');
+    txt=G.email+' · '+st;cx=st;
+    acts=(G.file&&gValid()?'<button class="btn small" onclick="gPrimary()">Abrir planilha</button>':'')
+      +'<button class="btn line small" onclick="gSyncNow()">Sincronizar</button><button class="btn line small" onclick="gLogout()">Sair</button>';
+    note=gMsg&&G.lastErr?(/sem espaço/.test(G.lastErr)?G.lastErr.replace(/\s*\[.*\]$/,''):'Detalhe para o suporte: '+G.lastErr)
+      :gValid()?'Tudo o que você muda vai sozinho para a planilha em poucos segundos. Não precisa apertar nada.'
+      :'Por segurança, o Google pede para confirmar a conta de tempos em tempos. O app faz isso sozinho quando você abre; se não conseguir, toque em Sincronizar. Seus dados não se perdem.';
+  }
+  $('g-txt').textContent=txt;$('g-actions').innerHTML=acts;$('g-note').textContent=note;$('g-note').classList.toggle('hidden',!note);
+  $('cx-gs-txt').textContent=cx;
+  $('cx-g-btn').textContent=G.email&&gValid()&&G.file?'Abrir minha planilha':G.email?'Sincronizar':'Entrar com Google';
+  $('cx-g-btn').onclick=G.email&&!(gValid()&&G.file)?gSyncNow:gPrimary;
+  $('cx-g-btn').classList.toggle('hidden',!gReady());
+}
+async function gInit(){
+  $('w-google').classList.toggle('hidden',!gReady());
+  $('w-start').textContent=gReady()?'Usar sem conta':'Começar';$('w-start').classList.toggle('line',gReady());
+  if(!gReady()){renderGoogle();return;}
+  const fresh=await gHandleRedirect();
+  if(!fresh&&gRenew())return;
+  renderGoogle();
+  if(fresh){try{await gAfterLogin();}catch(e){gFail(e);toast('Conta Google',e.message==='expired'?'O login expirou. Tente de novo.':'Entrei na conta, mas não consegui criar a planilha. '+e.message);}}
+  else if(G.email&&gValid()){try{await gEnsureFile();await gSync(false);}catch(e){gFail(e);}}
+  renderGoogle();
+}
+document.addEventListener('visibilitychange',()=>{if(document.hidden||!G.email)return;if(gValid()&&G.file)gSync(false);else gRenew();});
+addEventListener('online',()=>{renderGoogle();if(G.email&&gValid()&&G.file)gSync(false);});
+addEventListener('offline',()=>renderGoogle());
 function cxCSV(){
   const cell=v=>{let s=String(v??'');if(/^[=+@-]/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"';};
   const txt='﻿data;tipo;descricao;categoria;valor\r\n'+[...S.cash].sort((a,b)=>a.date.localeCompare(b.date)).map(t=>[t.date.split('-').reverse().join('/'),t.type==='in'?'entrada':'saida',t.desc,t.cat,(t.cents/100).toFixed(2).replace('.',',')].map(cell).join(';')).join('\r\n');
@@ -1237,14 +1729,18 @@ function renderCash(){
 }
 
 /* ---------- ciclo ---------- */
-function render(){renderHome();renderCal();renderTasks();renderStudy();renderCash();renderCycle();renderBackup();}
+function render(){renderHome();renderCal();renderTasks();renderStudy();renderCash();renderCycle();renderBackup();renderGoogle();}
 
+S=clean(S);
 $('tk-date').value=today();
 $('pl-date').value=today();
 paintIcons();
 fillSelects();
+tRestore();
 render();
-if(S.name===undefined)$('welcome').classList.add('on');
+if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+if(S.name===undefined&&!(location.hash||'').includes('access_token'))$('welcome').classList.add('on');
+gInit();
 try{const tab=new URLSearchParams(location.search).get('tab');if(tab&&$('v-'+tab))show(tab);}catch(e){}
 updNB();
 checkReminders();
