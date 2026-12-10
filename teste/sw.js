@@ -1,7 +1,7 @@
 // Deixa o app abrir sem internet. Sempre tenta a versão nova primeiro; sem rede, usa a cópia guardada.
 // Só guarda arquivos do próprio app. Nada do Google passa por aqui.
 const PREFIX = 'rotina-teste-';
-const CACHE = PREFIX + 'v1';
+const CACHE = PREFIX + 'v2';
 const ASSETS = ['./', 'manifest.webmanifest', '../icon-180.png', '../icon-192.png', '../icon-512.png'];
 
 self.addEventListener('install', e => {

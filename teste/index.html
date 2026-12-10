@@ -270,6 +270,10 @@ select.chip{appearance:none;-webkit-appearance:none;border:none;font:inherit;fon
 .toast.on{display:flex}
 .t-act{background:var(--rose);color:#fff;font-weight:700;border-radius:12px;padding:10px 14px;flex:none;min-height:44px}
 .nav-more{display:none!important}
+input[type=date],input[type=time]{-webkit-appearance:none;appearance:none;min-width:0;max-width:100%;min-height:50px;display:block}
+input[type=date]::-webkit-date-and-time-value,input[type=time]::-webkit-date-and-time-value{text-align:left}
+.cyform>*,.sheet>*,.form>*,.inline>div,.card>*{min-width:0}
+.namechip{display:inline-flex;align-items:center;gap:6px;margin-top:10px;background:var(--card);border:1px solid var(--line);color:var(--lilac-ink);border-radius:999px;padding:8px 14px 8px 11px;font-size:14px;font-weight:700;min-height:40px}
 .toast{z-index:40}
 .offline{background:var(--peach);color:var(--peach-ink);border-radius:14px;padding:10px 14px;font-size:14px;margin:12px 0 0}
 @media (max-width:400px){nav{left:8px;right:8px;padding:6px 4px}nav button{font-size:11px;gap:2px}nav button .ico{width:34px;height:28px}}
@@ -298,7 +302,8 @@ select.chip{appearance:none;-webkit-appearance:none;border:none;font:inherit;fon
 
 <section class="view active" id="v-home" aria-label="Início">
   <div class="top"><div style="min-width:0"><h1 class="hello" id="greet">Olá</h1>
-  <div class="date" id="date"></div></div>
+  <div class="date" id="date"></div>
+  <button class="namechip" onclick="openName()"><span id="greet-pen"></span><span id="name-lbl">Mudar nome</span></button></div>
   <button class="acct" onclick="show('more')" aria-label="Conta e backup"><span id="i-acct"></span><i id="acct-dot" class="hidden"></i></button></div>
 
   <div class="cols"><div class="col">
@@ -631,6 +636,16 @@ select.chip{appearance:none;-webkit-appearance:none;border:none;font:inherit;fon
   </form>
 </div>
 
+<div class="sheet-bg center" id="nm-sheet" onclick="if(event.target===this)closeName()">
+  <form class="sheet askbox" role="dialog" aria-modal="true" aria-labelledby="nm-t" onsubmit="saveNameSheet(event)">
+    <h3 id="nm-t">Como você quer ser chamada?</h3>
+    <p>Esse nome aparece na saudação do Início.</p>
+    <input class="field" id="nm-in" maxlength="30" autocomplete="given-name" placeholder="Seu nome" aria-label="Seu nome">
+    <button class="btn" type="submit">Salvar</button>
+    <button class="btn line" type="button" onclick="closeName()">Cancelar</button>
+  </form>
+</div>
+
 <div class="sheet-bg center" id="ask" role="alertdialog" aria-modal="true" aria-labelledby="ask-t">
   <div class="sheet askbox">
     <h3 id="ask-t"></h3>
@@ -711,7 +726,8 @@ const ICONS={
   shield:'<path d="M12 3.5l7 2.8v5.2c0 4.3-3 7.6-7 9-4-1.4-7-4.7-7-9V6.3z"/><path d="M9 12l2.2 2.2L15.5 10"/>',
   sheet:'<rect x="5" y="3.5" width="14" height="17" rx="3"/><path d="M5 9h14M5 14.5h14M11 9v11.5"/>',
   user:'<circle cx="12" cy="8.5" r="3.8"/><path d="M4.8 19.5c1.3-3.3 4-5 7.2-5s5.9 1.7 7.2 5"/>',
-  back:'<path d="M14.5 5.5L8 12l6.5 6.5"/>'
+  back:'<path d="M14.5 5.5L8 12l6.5 6.5"/>',
+  pen:'<path d="M5 19l1-4.2L15.6 5.2a2 2 0 0 1 2.8 0l.4.4a2 2 0 0 1 0 2.8L9.2 18 5 19z"/><path d="M13.5 7.3l3.2 3.2"/>'
 };
 function ic(n,s){s=s||20;return '<svg width="'+s+'" height="'+s+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+ICONS[n]+'</svg>';}
 function paintIcons(){
@@ -719,22 +735,26 @@ function paintIcons(){
   $('i-tasks').innerHTML=ic('tasks',22);$('i-study').innerHTML=ic('study',22);
   $('i-cash').innerHTML=ic('cash',22);$('cx-gs-ico').innerHTML=ic('sheet',22);$('bk-ico').innerHTML=ic('shield',22);$('g-ico').innerHTML=ic('sheet',22);
   $('i-cycle').innerHTML=ic('cycle',22);
-  $('i-acct').innerHTML=ic('user',22);$('i-more').innerHTML=ic('user',22);$('i-back').innerHTML=ic('back',20);
+  $('i-acct').innerHTML=ic('user',22);$('greet-pen').innerHTML=ic('pen',16);$('i-more').innerHTML=ic('user',22);$('i-back').innerHTML=ic('back',20);
 }
 
 function show(v){
   document.querySelectorAll('.view').forEach(x=>x.classList.toggle('active',x.id==='v-'+v));
   document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x.dataset.v===v));
-  ['cy-sheet','ed-sheet'].forEach(x=>$(x).classList.remove('on'));
+  ['cy-sheet','ed-sheet','nm-sheet'].forEach(x=>$(x).classList.remove('on'));
   if(v==='more')$('m-name').value=S.name||'';
   window.scrollTo(0,0);
 }
+function openName(){$('nm-in').value=S.name||'';$('nm-sheet').classList.add('on');setTimeout(()=>$('nm-in').focus(),50);}
+function closeName(){$('nm-sheet').classList.remove('on');}
+function saveNameSheet(e){e.preventDefault();S.name=$('nm-in').value.trim().slice(0,30);save();closeName();render();toast('Pronto',S.name?'Agora vou te chamar de '+S.name+'.':'Nome apagado.');}
 function saveNameMore(e){e.preventDefault();S.name=$('m-name').value.trim().slice(0,30);save();render();toast('Pronto','Nome salvo.');}
 
 /* ---------- início ---------- */
 function renderHome(){
   const t=today(),now=new Date(),h=now.getHours();
   $('greet').textContent=(h<12?'Bom dia':h<18?'Boa tarde':'Boa noite')+(S.name?', '+S.name:'')+'!';
+  $('name-lbl').textContent=S.name?'Mudar nome':'Como quer ser chamada?';
   const cm=cxTotals(t.slice(0,7));
   $('pill-cash').textContent='Saldo '+BRL(cm.bal/100);
   const cy=cyInfo();
@@ -1477,7 +1497,12 @@ async function gFetch(url,opts){
   if(!gValid())throw new Error('expired');
   const r=await fetch(url,Object.assign({},opts,{headers:Object.assign({Authorization:'Bearer '+G.token,'Content-Type':'application/json'},(opts&&opts.headers)||{}),cache:'no-store'}));
   if(r.status===401){G.token='';gSaveState();throw new Error('expired');}
-  if(!r.ok){let m='';try{m=(await r.json()).error.message;}catch(e){}throw new Error('Google '+r.status+(m?': '+m:''));}
+  if(!r.ok){
+    let m='',why='';try{const j=(await r.json()).error;m=j.message||'';why=((j.details||[]).find(d=>d.reason)||{}).reason||((j.errors||[])[0]||{}).reason||'';}catch(e){}
+    const where=url.includes('userinfo')?'conta':url.includes('/drive/')?'Drive':'planilha';
+    console.warn('Google',r.status,where,why,m);
+    throw new Error('Google '+r.status+' ('+where+(why?', '+why:'')+')'+(m?': '+m:''));
+  }
   return r.status===204?{}:r.json();
 }
 async function gAfterLogin(){
@@ -1529,7 +1554,7 @@ async function gSync(initial){
       if(initial&&remote&&gHasContent(remote))toast('Conta Google','Seus dados foram carregados da sua planilha.');
     }
     if(!remote||!same(merged,remote))await gWrite(merged);
-    gSetBase(merged);G.pending=false;G.lastSync=Date.now();gSaveState();gMsg='';
+    gSetBase(merged);G.pending=false;G.lastSync=Date.now();G.lastErr='';gSaveState();gMsg='';
   }catch(e){gFail(e);}
   gBusy=false;renderGoogle();
   if(gAgain){gAgain=false;gSync(false);}
@@ -1557,6 +1582,7 @@ async function gWrite(D){
 function gFail(e){
   G.pending=true;gSaveState();
   gMsg=e&&e.message==='expired'?'':!navigator.onLine?'':'Não consegui sincronizar agora. Seus dados estão salvos neste aparelho.';
+  G.lastErr=e&&e.message&&e.message!=='expired'?String(e.message).slice(0,300):'';gSaveState();
   renderGoogle();
 }
 function gQueue(){
@@ -1588,7 +1614,7 @@ function renderGoogle(){
     txt=G.email+' · '+st;cx=st;
     acts=(G.file&&gValid()?'<button class="btn small" onclick="gPrimary()">Abrir planilha</button>':'')
       +'<button class="btn line small" onclick="gSyncNow()">Sincronizar</button><button class="btn line small" onclick="gLogout()">Sair</button>';
-    note=gValid()?'':'Por segurança, o Google pede para entrar de novo de tempos em tempos. Seus dados não se perdem.';
+    note=gMsg&&G.lastErr?'Detalhe para o suporte: '+G.lastErr:gValid()?'':'Por segurança, o Google pede para entrar de novo de tempos em tempos. Seus dados não se perdem.';
   }
   $('g-txt').textContent=txt;$('g-actions').innerHTML=acts;$('g-note').textContent=note;$('g-note').classList.toggle('hidden',!note);
   $('cx-gs-txt').textContent=cx;
