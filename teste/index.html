@@ -1527,7 +1527,12 @@ async function gEnsureFile(){
   }
   if(!id){
     // cria pelo Drive: a permissão "só os arquivos deste app" cobre isso com certeza
-    const c=await gFetch(DRIVE+'/files?fields=id',{method:'POST',body:JSON.stringify({name:'Minha rotina'+(G.given?' — '+G.given:''),mimeType:'application/vnd.google-apps.spreadsheet',appProperties:{minhaRotina:'v1'},description:'Criada pelo app Minha rotina. A aba _dados guarda a cópia completa do app; não edite.'})});
+    let c;
+    try{c=await gFetch(DRIVE+'/files?fields=id',{method:'POST',body:JSON.stringify({name:'Minha rotina'+(G.given?' — '+G.given:''),mimeType:'application/vnd.google-apps.spreadsheet',appProperties:{minhaRotina:'v1'},description:'Criada pelo app Minha rotina. A aba _dados guarda a cópia completa do app; não edite.'})});}
+    catch(e){
+      if(/Google 403/.test(e.message))throw new Error('Sua conta Google parece estar sem espaço (o Google dá 15 GB grátis, somando Fotos, Drive e Gmail). Libere espaço em one.google.com/storage e toque em Sincronizar. Seus dados continuam salvos neste aparelho. ['+e.message+']');
+      throw e;
+    }
     id=c.id;
   }
   G.file=id;gSaveState();
@@ -1637,7 +1642,7 @@ function renderGoogle(){
     txt=G.email+' · '+st;cx=st;
     acts=(G.file&&gValid()?'<button class="btn small" onclick="gPrimary()">Abrir planilha</button>':'')
       +'<button class="btn line small" onclick="gSyncNow()">Sincronizar</button><button class="btn line small" onclick="gLogout()">Sair</button>';
-    note=gMsg&&G.lastErr?'Detalhe para o suporte: '+G.lastErr:gValid()?'':'Por segurança, o Google pede para entrar de novo de tempos em tempos. Seus dados não se perdem.';
+    note=gMsg&&G.lastErr?(/sem espaço/.test(G.lastErr)?G.lastErr.replace(/\s*\[.*\]$/,''):'Detalhe para o suporte: '+G.lastErr):gValid()?'':'Por segurança, o Google pede para entrar de novo de tempos em tempos. Seus dados não se perdem.';
   }
   $('g-txt').textContent=txt;$('g-actions').innerHTML=acts;$('g-note').textContent=note;$('g-note').classList.toggle('hidden',!note);
   $('cx-gs-txt').textContent=cx;
@@ -1651,7 +1656,7 @@ async function gInit(){
   if(!gReady()){renderGoogle();return;}
   const fresh=await gHandleRedirect();
   renderGoogle();
-  if(fresh){try{await gAfterLogin();}catch(e){gFail(e);toast('Conta Google',e.message==='expired'?'O login expirou. Tente de novo.':'Entrei na conta, mas não consegui preparar a planilha. '+e.message);}}
+  if(fresh){try{await gAfterLogin();}catch(e){gFail(e);toast('Conta Google',e.message==='expired'?'O login expirou. Tente de novo.':'Entrei na conta, mas não consegui criar a planilha. '+e.message);}}
   else if(G.email&&gValid()){try{await gEnsureFile();await gSync(false);}catch(e){gFail(e);}}
   renderGoogle();
 }
